@@ -23,11 +23,30 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Development tools, installable without selecting scientific runtime packages.
 dev = [
-  # "pytest>=8.0",
-  # "ruff>=0.4",
-  # "mypy>=1.10",
-  # "jsonschema>=4.21",
+  "jsonschema>=4.21",
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "ruff>=0.4",
+]
+# Provisional scientific candidates copied from the Phase 00 setup notes.
+scientific-candidates = [
+    "numpy>=1.26",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "scipy>=1.12",
+]
+# Local dependencies for the selected research skills; their tested versions require Python 3.12+.
+agent-skills = [
+    "matplotlib==3.11.2 ; python_full_version >= '3.12'",
+    "numpy==2.5.3 ; python_full_version >= '3.12'",
+    "pandas==3.0.6 ; python_full_version >= '3.12'",
+    "pint==0.26.1 ; python_full_version >= '3.12'",
+    "pydoe==1.5.0 ; python_full_version >= '3.12'",
+    "requests==2.34.2 ; python_full_version >= '3.12'",
+    "scipy==1.18.1 ; python_full_version >= '3.12'",
+    "uncertainties==3.2.3 ; python_full_version >= '3.12'",
 ]
 # External solver adapters (e.g., openfoam, fipy, fenicsx) remain unconfigured until Phase 00 ADR.
 
