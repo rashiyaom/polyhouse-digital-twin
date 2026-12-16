@@ -1,0 +1,27 @@
+# Normalize line endings across platforms
+* text=auto eol=lf
+
+# Python, config, docs, web source
+*.py text diff=python
+*.md text diff=markdown
+*.json text
+*.yaml text
+*.yml text
+*.toml text
+*.csv text
+*.bib text
+*.ts text
+*.tsx text
+*.js text
+*.jsx text
+*.css text
+*.html text
+*.sh text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.ico binary

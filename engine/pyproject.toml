@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyhouse-engine"
+version = "0.1.0.dev0"
+description = "Solver-agnostic multi-physics simulation engine for polyhouse microclimate digital twins."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "PROVISIONAL-TBD" }
+authors = [
+  { name = "Greenzy AgriHackathon Polyhouse Team" }
+]
+
+# Provisional core dependencies — finalize after Phase 00 architecture & solver evaluation.
+# No external CFD solver packages are declared until Phase 00 solver selection is approved.
+dependencies = [
+  # "numpy>=1.26",      # Provisional: numerical arrays
+  # "scipy>=1.12",      # Provisional: interpolation & linear algebra
+  # "pydantic>=2.6",    # Provisional: contract/config validation
+  # "pyyaml>=6.0",      # Provisional: YAML config loading
+]
+
+[project.optional-dependencies]
+dev = [
+  # "pytest>=8.0",
+  # "ruff>=0.4",
+  # "mypy>=1.10",
+  # "jsonschema>=4.21",
+]
+# External solver adapters (e.g., openfoam, fipy, fenicsx) remain unconfigured until Phase 00 ADR.
+
+# [project.scripts]
+# polyhouse = "polyhouse.cli:main"  # Enable once CLI entrypoint is implemented
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

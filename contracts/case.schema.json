@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polyhouse-digital-twin.local/contracts/case.schema.json",
+  "title": "Polyhouse Simulation Case Contract (Provisional)",
+  "description": "Canonical SI-unit input contract for a polyhouse multi-physics simulation case. Unresolved enums, sub-models, and boundary rules are marked x-provisional.",
+  "x-contract-version": "0.1.0-provisional",
+  "x-status": "provisional",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "units_system",
+    "coordinate_system",
+    "structure",
+    "orientation",
+    "vents",
+    "shade_net",
+    "materials",
+    "climate",
+    "crop"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0-provisional"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "units_system": {
+      "type": "string",
+      "const": "SI",
+      "description": "All numeric values in this contract use SI units unless explicitly noted."
+    },
+    "coordinate_system": {
+      "type": "object",
+      "x-provisional": true,
+      "description": "Right-handed Cartesian frame with +z upward and ground at z = 0.",
+      "required": ["handedness", "up_axis", "origin_reference"],
+      "properties": {
+        "handedness": { "type": "string", "const": "right_handed" },
+        "up_axis": { "type": "string", "const": "+z" },
+        "origin_reference": { "type": "string", "enum": ["ground_center", "sw_corner"], "x-provisional": true }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["shape", "roof_type", "length_m", "width_m", "eave_height_m", "ridge_height_m"],
+      "properties": {
+        "shape": {
+          "type": "string",
+          "description": "Provisional structural family identifier.",
+          "examples": ["quonset", "gothic_arch", "even_span_gable", "sawtooth", "multispan_gutter_connected"],
+          "x-provisional": true
+        },
+        "roof_type": {
+          "type": "string",
+          "examples": ["arch", "gabled", "sawtooth", "curved_multispan"],
+          "x-provisional": true
+        },
+        "span_count": { "type": "integer", "minimum": 1, "default": 1 },
+        "length_m": { "type": "number", "exclusiveMinimum": 0 },
+        "width_m": { "type": "number", "exclusiveMinimum": 0 },
+        "eave_height_m": { "type": "number", "exclusiveMinimum": 0 },
+        "ridge_height_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "orientation": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["latitude_deg", "longitude_deg", "azimuth_deg"],
+      "properties": {
+        "latitude_deg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "elevation_m": { "type": "number" },
+        "azimuth_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Ridge axis clockwise angle from true North (definition finalized in Phase 01).",
+          "x-provisional": true
+        }
+      }
+    },
+    "vents": {
+      "type": "array",
+      "x-provisional": true,
+      "items": {
+        "type": "object",
+        "required": ["vent_id", "vent_type", "boundary_id", "width_m", "height_m", "opening_fraction"],
+        "properties": {
+          "vent_id": { "type": "string" },
+          "vent_type": {
+            "type": "string",
+            "examples": ["side_rollup", "roof_ridge", "gable_end", "insect_screened_flap"],
+            "x-provisional": true
+          },
+          "boundary_id": { "type": "string" },
+          "position_m": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "x-provisional": true
+          },
+          "width_m": { "type": "number", "exclusiveMinimum": 0 },
+          "height_m": { "type": "number", "exclusiveMinimum": 0 },
+          "opening_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+          "insect_screen_porosity": { "type": "number", "minimum": 0, "maximum": 1, "x-provisional": true }
+        }
+      }
+    },
+    "shade_net": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["enabled", "shade_fraction"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "shade_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "solar_transmittance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "solar_reflectance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "solar_absorptance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "thermal_emissivity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "placement": { "type": "string", "examples": ["external_roof", "internal_horizontal", "sidewall"], "x-provisional": true }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "x-provisional": true,
+      "description": "References to configs/materials/ entries or explicit SI thermal/optical properties.",
+      "properties": {
+        "cladding_material_ref": { "type": "string" },
+        "floor_material_ref": { "type": "string" },
+        "frame_material_ref": { "type": "string" },
+        "overrides": { "type": "object", "x-provisional": true }
+      }
+    },
+    "climate": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["timestamp_utc", "ambient_temperature_k", "relative_humidity_fraction", "wind_speed_m_s", "wind_direction_deg"],
+      "properties": {
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "ambient_temperature_k": { "type": "number", "exclusiveMinimum": 0 },
+        "relative_humidity_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "atmospheric_pressure_pa": { "type": "number", "exclusiveMinimum": 0, "default": 101325 },
+        "wind_speed_m_s": { "type": "number", "minimum": 0 },
+        "wind_direction_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "direct_normal_irradiance_w_m2": { "type": "number", "minimum": 0 },
+        "diffuse_horizontal_irradiance_w_m2": { "type": "number", "minimum": 0 },
+        "weather_series_ref": { "type": "string", "x-provisional": true }
+      }
+    },
+    "crop": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["crop_type", "growth_stage", "canopy_height_m", "leaf_area_index"],
+      "properties": {
+        "crop_type": { "type": "string" },
+        "growth_stage": { "type": "string" },
+        "canopy_height_m": { "type": "number", "minimum": 0 },
+        "leaf_area_index": { "type": "number", "minimum": 0 },
+        "row_spacing_m": { "type": "number", "exclusiveMinimum": 0, "x-provisional": true },
+        "crop_properties_ref": { "type": "string" }
+      }
+    },
+    "simulation_controls": {
+      "type": "object",
+      "x-provisional": true,
+      "description": "Simulation mode and convergence targets; finalized after Phase 00 solver selection."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polyhouse-digital-twin.local/contracts/run_manifest.schema.json",
+  "title": "Simulation Run Manifest Contract (Provisional)",
+  "description": "Reproducibility and provenance record stored at artifacts/runs/<run_id>/manifest.json.",
+  "x-contract-version": "0.1.0-provisional",
+  "x-status": "provisional",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "status",
+    "created_at_utc",
+    "inputs",
+    "solver",
+    "environment"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0-provisional" },
+    "run_id": { "type": "string", "pattern": "^run_[0-9]{6,}$" },
+    "case_id": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["initialized", "meshing", "running", "postprocessing", "completed", "failed", "cancelled"]
+    },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "completed_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "inputs": {
+      "type": "object",
+      "required": ["case_path", "case_sha256", "solver_config_path"],
+      "properties": {
+        "case_path": { "type": "string" },
+        "case_sha256": { "type": "string" },
+        "solver_config_path": { "type": "string" },
+        "solver_config_sha256": { "type": "string" },
+        "mesh_id": { "type": ["string", "null"] }
+      }
+    },
+    "solver": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["adapter_name", "adapter_version"],
+      "properties": {
+        "adapter_name": { "type": "string" },
+        "adapter_version": { "type": "string" },
+        "external_engine": { "type": ["string", "null"] },
+        "external_engine_version": { "type": ["string", "null"] }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "git_commit": { "type": ["string", "null"] },
+        "git_dirty": { "type": ["boolean", "null"] },
+        "python_version": { "type": "string" },
+        "platform": { "type": "string" }
+      }
+    },
+    "convergence_status": {
+      "type": "string",
+      "enum": ["not_run", "converged", "max_iterations_reached", "diverged", "failed"],
+      "x-provisional": true
+    }
+  }
+}

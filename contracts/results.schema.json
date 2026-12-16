@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polyhouse-digital-twin.local/contracts/results.schema.json",
+  "title": "Simulation Results & Diagnostics Contract (Provisional)",
+  "description": "Canonical SI-unit summary and field-pointer contract for polyhouse simulation outputs.",
+  "x-contract-version": "0.1.0-provisional",
+  "x-status": "provisional",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "timestamp_utc",
+    "fields",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0-provisional" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "case_id": { "type": "string", "minLength": 1 },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "fields": {
+      "type": "object",
+      "x-provisional": true,
+      "description": "References to computed spatial field artifacts and SI unit definitions.",
+      "properties": {
+        "temperature": { "$ref": "#/$defs/field_descriptor" },
+        "relative_humidity": { "$ref": "#/$defs/field_descriptor" },
+        "velocity": { "$ref": "#/$defs/field_descriptor" },
+        "pressure": { "$ref": "#/$defs/field_descriptor" },
+        "solar_radiation": { "$ref": "#/$defs/field_descriptor" },
+        "canopy_par": { "$ref": "#/$defs/field_descriptor" }
+      }
+    },
+    "derived_metrics": {
+      "type": "object",
+      "x-provisional": true,
+      "properties": {
+        "ventilation_rate_m3_s": { "type": "number" },
+        "air_changes_per_hour": { "type": "number" },
+        "hotspot_volume_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stagnant_air_volume_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mean_canopy_temperature_k": { "type": "number" },
+        "mean_canopy_relative_humidity_fraction": { "type": "number" }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "x-provisional": true,
+      "required": ["converged", "conservation"],
+      "properties": {
+        "converged": { "type": "boolean" },
+        "iterations_completed": { "type": "integer", "minimum": 0 },
+        "final_residuals": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "conservation": {
+          "type": "object",
+          "properties": {
+            "mass_imbalance_kg_s": { "type": "number" },
+            "energy_imbalance_w": { "type": "number" },
+            "moisture_imbalance_kg_s": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field_descriptor": {
+      "type": "object",
+      "required": ["units", "location", "artifact_path"],
+      "properties": {
+        "units": { "type": "string" },
+        "location": { "type": "string", "enum": ["cell_center", "node", "face_center"], "x-provisional": true },
+        "artifact_path": { "type": "string" },
+        "min_value": { "type": "number" },
+        "max_value": { "type": "number" },
+        "mean_value": { "type": "number" }
+      }
+    }
+  }
+}

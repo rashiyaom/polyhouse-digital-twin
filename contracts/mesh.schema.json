@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polyhouse-digital-twin.local/contracts/mesh.schema.json",
+  "title": "Computational Mesh Metadata Contract (Provisional)",
+  "description": "Canonical metadata contract describing discretized polyhouse computational domains, boundary tags, and mesh quality checks.",
+  "x-contract-version": "0.1.0-provisional",
+  "x-status": "provisional",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mesh_id",
+    "case_id",
+    "units",
+    "coordinate_frame",
+    "topology",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0-provisional" },
+    "mesh_id": { "type": "string", "minLength": 1 },
+    "case_id": { "type": "string", "minLength": 1 },
+    "units": { "type": "string", "const": "m" },
+    "coordinate_frame": { "type": "string", "const": "cartesian_3d_right_handed_z_up" },
+    "format": {
+      "type": "string",
+      "description": "Provisional mesh serialization format (e.g., vtk, xdmf, msh, openfoam_polymesh).",
+      "x-provisional": true
+    },
+    "artifact_path": { "type": "string" },
+    "topology": {
+      "type": "object",
+      "required": ["node_count", "cell_count"],
+      "properties": {
+        "node_count": { "type": "integer", "minimum": 1 },
+        "cell_count": { "type": "integer", "minimum": 1 },
+        "cell_types": {
+          "type": "array",
+          "items": { "type": "string" },
+          "x-provisional": true
+        },
+        "bounding_box_m": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "max": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "description": "Named boundary patches mapped to physical surfaces/openings.",
+      "items": {
+        "type": "object",
+        "required": ["boundary_id", "patch_role", "face_count"],
+        "properties": {
+          "boundary_id": { "type": "string" },
+          "patch_role": {
+            "type": "string",
+            "examples": ["ground", "cladding_roof", "cladding_wall", "vent_opening", "inlet_farfield", "outlet_farfield", "canopy_zone"],
+            "x-provisional": true
+          },
+          "face_count": { "type": "integer", "minimum": 0 },
+          "area_m2": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "quality_metrics": {
+      "type": "object",
+      "x-provisional": true,
+      "properties": {
+        "max_skewness": { "type": "number" },
+        "max_non_orthogonality_deg": { "type": "number" },
+        "max_aspect_ratio": { "type": "number" },
+        "min_cell_volume_m3": { "type": "number" },
+        "passed": { "type": "boolean" }
+      }
+    }
+  }
+}
