@@ -15,9 +15,19 @@ from polyhouse.storage.runs import load_case, run_case, validate_run
 def main() -> int:
     """Execute command; return 0 on success, 1 for explicit input/runtime errors."""
     parser = argparse.ArgumentParser(
-        description="Polyhouse geometry, mesh, airflow, light and thermal engine (SI)"
+        description="Polyhouse geometry, mesh, airflow, light, thermal and humidity engine (SI)"
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    humid = commands.add_parser("simulate-humidity", help="One-way ventilated vapor transport")
+    humid.add_argument("--thermal-run", type=Path, required=True)
+    humid.add_argument("--airflow-run", type=Path, required=True)
+    humid.add_argument("--artifacts", type=Path, default=Path("artifacts/runs"))
+    humid.add_argument(
+        "--config",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "resources/humidity.json",
+    )
+    commands.add_parser("validate-humidity").add_argument("--run", type=Path, required=True)
     thermal = commands.add_parser("simulate-thermal", help="Steady dry heat from a light archive")
     thermal.add_argument("--light-run", type=Path, required=True)
     thermal.add_argument("--artifacts", type=Path, default=Path("artifacts/runs"))
@@ -101,6 +111,28 @@ def main() -> int:
     compare.add_argument("runs", type=Path, nargs=3)
     args = parser.parse_args()
     try:
+        if args.command == "simulate-humidity":
+            from polyhouse.simulation.runner.humidity import simulate as simulate_humidity
+            from polyhouse.solvers.native.humidity import solve as solve_humidity
+
+            thermal_run = (
+                args.thermal_run if args.thermal_run.exists() else args.artifacts / args.thermal_run
+            )
+            airflow_run = (
+                args.airflow_run if args.airflow_run.exists() else args.artifacts / args.airflow_run
+            )
+            print(
+                simulate_humidity(
+                    thermal_run, airflow_run, args.config, args.artifacts, solve_humidity
+                )
+            )
+            return 0
+        if args.command == "validate-humidity":
+            from polyhouse.simulation.runner.humidity import validate_humidity
+
+            target = args.run if args.run.exists() else Path("artifacts/runs") / args.run
+            print(json.dumps(validate_humidity(target), indent=2))
+            return 0
         if args.command == "simulate-thermal":
             from polyhouse.simulation.runner.thermal import simulate as simulate_thermal
             from polyhouse.solvers.native.thermal import solve as solve_thermal

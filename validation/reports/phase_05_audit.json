@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0-humidity",
+  "case_id": "baseline_gable",
+  "run_id": "run_000054",
+  "thermal_run": "run_000051",
+  "airflow_run": "run_000014",
+  "timestamp": "2026-03-20T12:00:00+05:30",
+  "fields": {
+    "node_q_kg_kg": "kg/kg",
+    "q_kg_kg": "kg/kg",
+    "rh": "1",
+    "vapor_pa": "Pa",
+    "vpd_pa": "Pa",
+    "leaf_index": "1",
+    "transpiration_kg_s": "kg/s",
+    "latent_leaf_w": "W",
+    "face_index": "1",
+    "evaporation_kg_s": "kg/s",
+    "condensation_kg_s": "kg/s"
+  },
+  "balance": {
+    "iteration": 21.0,
+    "inlet_kg_s": 0.013105240406480234,
+    "outlet_kg_s": 0.020284123296842538,
+    "evaporation_kg_s": 0.0052560232022466555,
+    "transpiration_kg_s": 0.0019228597520346107,
+    "condensation_kg_s": 0.0,
+    "residual_kg_s": 6.391896040236489e-11,
+    "max_nodal_kg_s": 8.547741507658468e-13
+  },
+  "rh": {
+    "min": 0.45207611862551245,
+    "mean": 0.5258531745428352,
+    "max": 0.613686564122787
+  }
+}

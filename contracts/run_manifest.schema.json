@@ -5,6 +5,27 @@
   "x-status": "mixed: geometry v1; simulation provisional",
   "oneOf": [
     {
+      "title": "V0.5 steady humidity",
+      "type": "object",
+      "required": ["schema_version", "run_id", "case_id", "profile", "kind", "status", "created_at_utc", "environment"],
+      "properties": {
+        "schema_version": {"const": "1.0.0-humidity"},
+        "run_id": {"type": "string", "pattern": "^run_[0-9]{6,}$"},
+        "case_id": {"type": "string"},
+        "kind": {"const": "humidity"},
+        "profile": {"enum": ["coarse", "medium", "fine"]},
+        "created_at_utc": {"type": "string", "format": "date-time"},
+        "environment": {"type": "object", "required": ["python","dependencies"]},
+        "status": {"enum": ["running", "completed", "failed"]},
+        "runtime_s": {"type": "number", "minimum": 0},
+        "error": {"type": "string"},
+        "sha256": {"type": "object", "minProperties": 1, "additionalProperties": {"type":"string","pattern":"^[0-9a-f]{64}$"}}
+      },
+      "if": {"properties": {"status": {"const": "completed"}}},
+      "then": {"required": ["sha256","runtime_s"]},
+      "additionalProperties": false
+    },
+    {
       "title": "V0.4 steady dry thermal",
       "type": "object",
       "required": ["schema_version", "run_id", "case_id", "profile", "kind", "status", "created_at_utc", "environment"],

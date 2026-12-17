@@ -39,6 +39,23 @@
   },
   "oneOf": [
     {
+      "title": "V0.5 steady humidity",
+      "type": "object",
+      "required": ["schema_version","case_id","run_id","timestamp","thermal_run","airflow_run","rh","balance","fields"],
+      "properties": {
+        "schema_version": {"const":"1.0.0-humidity"},
+        "case_id": {"type":"string"},
+        "run_id": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "timestamp": {"type":"string","format":"date-time"},
+        "thermal_run": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "airflow_run": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "fields": {"type":"object","required":["q_kg_kg","node_q_kg_kg","rh","vapor_pa","vpd_pa","transpiration_kg_s","evaporation_kg_s","condensation_kg_s","face_index","leaf_index","latent_leaf_w"],"additionalProperties":{"type":"string"}},
+        "rh": {"type":"object","required":["min","mean","max"],"additionalProperties":{"type":"number","minimum":0,"maximum":1}},
+        "balance": {"type":"object","required":["iteration","inlet_kg_s","outlet_kg_s","transpiration_kg_s","evaporation_kg_s","condensation_kg_s","residual_kg_s","max_nodal_kg_s"],"additionalProperties":{"type":"number"}}
+      },
+      "additionalProperties":false
+    },
+    {
       "title": "V0.4 steady dry thermal",
       "type": "object",
       "required": ["schema_version","case_id","run_id","timestamp","light_run","hotspot","balance","fields"],
