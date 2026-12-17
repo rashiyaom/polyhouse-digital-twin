@@ -1,0 +1,90 @@
+{
+  "day": {
+    "run": "run_000054",
+    "timestamp": "2026-03-20T12:00:00+05:30",
+    "rh": {
+      "min": 0.45207611862551245,
+      "mean": 0.5258531745428352,
+      "max": 0.613686564122787
+    },
+    "manifest_sha256": "6bb03d378c1564b967430d6d1dc599662d7a2c329b650d8b9425ddb2ed64e252",
+    "balance": {
+      "iteration": 21.0,
+      "inlet_kg_s": 0.013105240406480234,
+      "outlet_kg_s": 0.020284123296842538,
+      "evaporation_kg_s": 0.0052560232022466555,
+      "transpiration_kg_s": 0.0019228597520346107,
+      "condensation_kg_s": 0.0,
+      "residual_kg_s": 6.391896040236489e-11,
+      "max_nodal_kg_s": 8.547741507658468e-13
+    },
+    "reconstructed": {
+      "inlet_kg_s": 0.013105240406480237,
+      "outlet_kg_s": 0.020284123296842538,
+      "evaporation_kg_s": 0.005256023202246655,
+      "condensation_kg_s": 0.0,
+      "transpiration_kg_s": 0.0019228597520346107
+    },
+    "residual_kg_s": 6.391896473917358e-11,
+    "local_absolute_error_sums": {
+      "evaporation_kg_s": 3.9556438636775826e-19,
+      "condensation_kg_s": 0.0,
+      "transpiration_kg_s": 2.877662089398477e-19
+    },
+    "max_rate_difference_kg_s": 3.469446951953614e-18,
+    "solid_faces": 1466,
+    "wet_cover_faces": 0,
+    "wet_cover_area_m2": 0.0,
+    "cover_condensation_kg_s": 0.0,
+    "ground_condensation_kg_s": 0.0,
+    "min_cover_minus_dew_k": 0.8584375651388427,
+    "vpd_range_pa": [
+      1311.9692249517148,
+      4628.922869182139
+    ]
+  },
+  "night": {
+    "run": "run_000057",
+    "timestamp": "2026-03-20T04:00:00+05:30",
+    "rh": {
+      "min": 0.8154483907957536,
+      "mean": 0.886452806395773,
+      "max": 0.9245504731449662
+    },
+    "manifest_sha256": "57db2b1fb0ffae5bc1bf54c9d15f5ec271cea724f136cd57967c1671bd093e44",
+    "balance": {
+      "iteration": 16.0,
+      "inlet_kg_s": 0.0031584509510849197,
+      "outlet_kg_s": 0.0031424769826745034,
+      "evaporation_kg_s": 7.883292432125588e-05,
+      "transpiration_kg_s": 0.0,
+      "condensation_kg_s": 9.480695359747839e-05,
+      "residual_kg_s": -6.086580631864402e-11,
+      "max_nodal_kg_s": 2.1547030286427e-12
+    },
+    "reconstructed": {
+      "inlet_kg_s": 0.00315845095108492,
+      "outlet_kg_s": 0.0031424769826745034,
+      "evaporation_kg_s": 7.883292432125587e-05,
+      "condensation_kg_s": 9.480695359747847e-05,
+      "transpiration_kg_s": 0.0
+    },
+    "residual_kg_s": -6.086580579009546e-11,
+    "local_absolute_error_sums": {
+      "evaporation_kg_s": 1.7688430218833944e-20,
+      "condensation_kg_s": 1.8111284947971052e-19,
+      "transpiration_kg_s": 0.0
+    },
+    "max_rate_difference_kg_s": 4.336808689942018e-19,
+    "solid_faces": 1466,
+    "wet_cover_faces": 295,
+    "wet_cover_area_m2": 84.53323061113574,
+    "cover_condensation_kg_s": 9.480695359747847e-05,
+    "ground_condensation_kg_s": 0.0,
+    "min_cover_minus_dew_k": -0.5255892930644563,
+    "vpd_range_pa": [
+      89.84427225148715,
+      253.5139095478769
+    ]
+  }
+}

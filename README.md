@@ -11,7 +11,11 @@ A modular, reproducible multi-physics digital twin and simulation platform built
 > fields and absorbed power. See the [results and plots](validation/reports/phase_03_verification.md).
 > [Phase 04 thermal](docs/phases/phase_04_temperature.md) computes steady dry
 > temperature and stack ventilation. See the [heat budget and hotspot map](validation/reports/phase_04_verification.md).
+> [Phase 05 humidity](docs/phases/phase_05_humidity.md) adds one-way vapor transport,
+> evaporation, transpiration and condensation. See the [V0.5 verification report](validation/reports/phase_05_verification.md).
 > Site predictions and later phases remain open.
+
+![Day and cold-night humidity, vapor pressure deficit, canopy water loss and roof condensation](validation/reports/phase_05_humidity.png)
 
 From the repository root with uv and Python 3.12 available, run
 

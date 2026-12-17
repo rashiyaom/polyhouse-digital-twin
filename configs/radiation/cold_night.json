@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0-light",
+  "timestamp": "2026-03-20T04:00:00+05:30",
+  "site": {
+    "latitude_deg": 18.52,
+    "longitude_deg": 73.86,
+    "elevation_m": 560,
+    "pressure_pa": 94800,
+    "temperature_k": 285.15,
+    "delta_t_s": 69
+  },
+  "weather": {
+    "mode": "clear_sky",
+    "source": "pvlib Ineichen clear sky, assumed turbidity for verification",
+    "linke_turbidity": 3.0
+  },
+  "cover": "polyethylene",
+  "materials": {
+    "polyethylene": {
+      "tau": 0.85,
+      "rho": 0.1,
+      "alpha": 0.05,
+      "b": 0.05
+    },
+    "polycarbonate": {
+      "tau": 0.75,
+      "rho": 0.15,
+      "alpha": 0.1,
+      "b": 0.05
+    },
+    "ground": {
+      "tau": 0,
+      "rho": 0.2,
+      "alpha": 0.8,
+      "b": 0
+    },
+    "structure": {
+      "tau": 0,
+      "rho": 0.3,
+      "alpha": 0.7,
+      "b": 0
+    }
+  },
+  "shade_percent": 25,
+  "shade_placement": "roof",
+  "shade_layers": {
+    "0": {
+      "tau": 1,
+      "rho": 0,
+      "alpha": 0,
+      "b": 0
+    },
+    "25": {
+      "tau": 0.75,
+      "rho": 0.15,
+      "alpha": 0.1,
+      "b": 0
+    },
+    "50": {
+      "tau": 0.5,
+      "rho": 0.3,
+      "alpha": 0.2,
+      "b": 0
+    },
+    "75": {
+      "tau": 0.25,
+      "rho": 0.45,
+      "alpha": 0.3,
+      "b": 0
+    },
+    "100": {
+      "tau": 0,
+      "rho": 0.6,
+      "alpha": 0.4,
+      "b": 0
+    }
+  },
+  "structure_x_m": [
+    2.85,
+    3.15
+  ],
+  "crop": {
+    "species": "generic verification crop",
+    "stage": "mature",
+    "lai": 3,
+    "projection": 0.5,
+    "intercepted_absorptance": 0.8
+  },
+  "crop_plane_m": 1.5,
+  "par_fraction": 0.45,
+  "photons_umol_per_j_par": 4.57,
+  "sampling": {
+    "across": 48,
+    "sky_rings": 4,
+    "sky_sectors": 12,
+    "face_order": 2,
+    "balance_relative": 1e-10,
+    "balance_absolute_w": 1e-08
+  },
+  "units": "SI; angles at input in deg; irradiance W/m^2; LAI, projection and optics dimensionless",
+  "source": "Controlled V0.3 scenario per docs/assumptions/phase_03_radiation.md and docs/decisions/phase_00_radiation_solver.md. All site, optical, crop and spectral values are design assumptions.",
+  "notes": "Controlled pre-dawn test on the baseline gable. Outdoor 12 deg C, effective sky -8 deg C and soil 18 deg C are assumptions for verifying condensation, not weather observations."
+}

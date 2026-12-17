@@ -1,0 +1,15 @@
+{
+  "outdoor_rh": 0.8,
+  "soil_wet_fraction": 0.1,
+  "leaf_boundary_s_m": 100.0,
+  "speed_floor_m_s": 0.05,
+  "stomatal_min_s_m": 120.0,
+  "par_half_w_m2": 50.0,
+  "vpd_half_pa": 1500.0,
+  "max_iterations": 100,
+  "relaxation": 0.6,
+  "mass_limit_kg_s": 1e-10,
+  "units": "SI. RH, wet fraction and relaxation dimensionless. Leaf resistance at 1 m/s.",
+  "source": "Controlled Phase 05 sensitivity inputs per docs/assumptions/phase_05_humidity.md",
+  "notes": "Controlled cold-night case. 80% outdoor RH brackets condensation on the cold cover without imposing saturated inlet air. Other assumptions unchanged. No observed weather."
+}
