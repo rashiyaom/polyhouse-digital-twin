@@ -2,8 +2,24 @@
 
 A modular, reproducible multi-physics digital twin and simulation platform built for the **Greenzy AgriHackathon Grand Challenge**. The platform predicts the spatial distribution of **temperature**, **relative humidity**, **airflow**, and **solar/crop light** inside a polyhouse prior to physical construction.
 
-> **Project Status:** Phase 00 — Repository Initialization (Architectural Foundation).  
-> No physics solvers, CFD adapters, ML models, backend endpoints, or frontend pages are implemented yet.
+> **Phase 01 · V0.1** generates and verifies the interior of a single-span gable house.
+> See the [geometry guide](docs/phases/phase_01_geometry.md) and [verification evidence](validation/reports/phase_01_verification.md).
+> [Phase 02 airflow](docs/phases/phase_02_airflow.md) adds controlled isothermal
+> pressure-driven simulations. See the [verification report](validation/reports/phase_02_verification.md)
+> for numerical limits.
+> [Phase 03 light](docs/phases/phase_03_light.md) adds stand-alone shortwave
+> fields and absorbed power. See the [results and plots](validation/reports/phase_03_verification.md).
+> Site predictions and later phases remain open.
+
+From the repository root with uv and Python 3.12 available, run
+
+```sh
+uv sync --project engine --locked --inexact --extra dev
+engine/.venv/bin/polyhouse generate-mesh --case cases/baseline/case.json --profile medium
+```
+
+The CLI prints the isolated directory under `artifacts/runs/`. Open its
+`visualizations/` folder for the geometry, boundary groups, section and mesh quality.
 
 ---
 
@@ -41,7 +57,7 @@ The repository enforces strict separation of concerns across three core layers:
 3. **Frontend Application (`frontend/`)**: Interactive case builder, 3D geometry preview, simulation monitor, and scientific field visualization.
 
 ### Core Architectural Principles
-- **Solver-Agnostic Design**: `engine/src/polyhouse/solvers/` defines abstract solver interfaces (`base/`) with interchangeable `native/` and external `adapters/` (solver selection pending Phase 00 evaluation; no CFD engine is installed yet).
+- **Solver-Agnostic Design**: `engine/src/polyhouse/solvers/` defines abstract solver interfaces (`base/`) with interchangeable `native/` and external `adapters/` (optional [OpenFOAM adapter](docs/decisions/phase_00_airflow_solver.md) for airflow).
 - **Unified Data Contracts (`contracts/`)**: Versioned JSON schemas governing case inputs, mesh metadata, field outputs, and run manifests.
 - **SI Units Internally**: All internal computations, configs, and schemas use SI units (`K`, `Pa`, `m`, `s`, `kg`, `W`, `J`, `rad`); unit conversions happen only at presentation/UI boundaries.
 - **Reproducibility & Run Isolation**: Every simulation executes in an isolated `artifacts/runs/run_XXXXXX/` directory storing inputs, mesh references, solver configuration, fields, conservation diagnostics, logs, and a `manifest.json`.

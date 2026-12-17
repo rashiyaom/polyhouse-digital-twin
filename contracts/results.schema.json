@@ -1,83 +1,299 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://polyhouse-digital-twin.local/contracts/results.schema.json",
-  "title": "Simulation Results & Diagnostics Contract (Provisional)",
-  "description": "Canonical SI-unit summary and field-pointer contract for polyhouse simulation outputs.",
-  "x-contract-version": "0.1.0-provisional",
-  "x-status": "provisional",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "run_id",
-    "case_id",
-    "timestamp_utc",
-    "fields",
-    "diagnostics"
-  ],
-  "properties": {
-    "schema_version": { "type": "string", "const": "0.1.0-provisional" },
-    "run_id": { "type": "string", "minLength": 1 },
-    "case_id": { "type": "string", "minLength": 1 },
-    "timestamp_utc": { "type": "string", "format": "date-time" },
-    "fields": {
+  "$defs": {
+    "field_descriptor": {
       "type": "object",
-      "x-provisional": true,
-      "description": "References to computed spatial field artifacts and SI unit definitions.",
+      "required": [
+        "units",
+        "location",
+        "artifact_path"
+      ],
       "properties": {
-        "temperature": { "$ref": "#/$defs/field_descriptor" },
-        "relative_humidity": { "$ref": "#/$defs/field_descriptor" },
-        "velocity": { "$ref": "#/$defs/field_descriptor" },
-        "pressure": { "$ref": "#/$defs/field_descriptor" },
-        "solar_radiation": { "$ref": "#/$defs/field_descriptor" },
-        "canopy_par": { "$ref": "#/$defs/field_descriptor" }
-      }
-    },
-    "derived_metrics": {
-      "type": "object",
-      "x-provisional": true,
-      "properties": {
-        "ventilation_rate_m3_s": { "type": "number" },
-        "air_changes_per_hour": { "type": "number" },
-        "hotspot_volume_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
-        "stagnant_air_volume_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
-        "mean_canopy_temperature_k": { "type": "number" },
-        "mean_canopy_relative_humidity_fraction": { "type": "number" }
-      }
-    },
-    "diagnostics": {
-      "type": "object",
-      "x-provisional": true,
-      "required": ["converged", "conservation"],
-      "properties": {
-        "converged": { "type": "boolean" },
-        "iterations_completed": { "type": "integer", "minimum": 0 },
-        "final_residuals": {
-          "type": "object",
-          "additionalProperties": { "type": "number" }
+        "units": {
+          "type": "string"
         },
-        "conservation": {
-          "type": "object",
-          "properties": {
-            "mass_imbalance_kg_s": { "type": "number" },
-            "energy_imbalance_w": { "type": "number" },
-            "moisture_imbalance_kg_s": { "type": "number" }
-          }
+        "location": {
+          "type": "string",
+          "enum": [
+            "cell_center",
+            "node",
+            "face_center"
+          ],
+          "x-provisional": true
+        },
+        "artifact_path": {
+          "type": "string"
+        },
+        "min_value": {
+          "type": "number"
+        },
+        "max_value": {
+          "type": "number"
+        },
+        "mean_value": {
+          "type": "number"
         }
       }
     }
   },
-  "$defs": {
-    "field_descriptor": {
+  "oneOf": [
+    {
+      "title": "V0.3 instantaneous shortwave",
       "type": "object",
-      "required": ["units", "location", "artifact_path"],
+      "required": ["schema_version","case_id","run_id","timestamp","solar","power_w","crop","fields","sampling","row_absorbed_w"],
       "properties": {
-        "units": { "type": "string" },
-        "location": { "type": "string", "enum": ["cell_center", "node", "face_center"], "x-provisional": true },
-        "artifact_path": { "type": "string" },
-        "min_value": { "type": "number" },
-        "max_value": { "type": "number" },
-        "mean_value": { "type": "number" }
+        "schema_version": {"const":"1.0.0-light"},
+        "case_id": {"type":"string"},
+        "run_id": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "timestamp": {"type":"string","format":"date-time"},
+        "solar": {
+          "type":"object",
+          "required":["mode","source","azimuth_rad","zenith_rad","elevation_rad","global_vector","local_vector","ghi_w_m2","dhi_w_m2","dni_w_m2"],
+          "properties":{"mode":{"enum":["clear_sky","measured"]},"source":{"type":"string","minLength":1}}
+        },
+        "power_w": {
+          "type":"object",
+          "required":["incident","reflected","transmitted","roof","walls","structure","net","ground","canopy","escaped","unresolved_reflection","residual"],
+          "properties":{"residual":{"type":"number"}},
+          "additionalProperties":{"type":"number","minimum":0}
+        },
+        "row_absorbed_w": {"type":"object","additionalProperties":{"type":"number","minimum":0}},
+        "crop": {"type":"object","required":["mean_w_m2","min_w_m2","max_w_m2","uniformity"],"additionalProperties":{"type":["number","null"]}},
+        "sampling": {"type":"object","required":["sky_directions","entry_rays","cells"]},
+        "fields": {
+          "type":"object",
+          "required":["direct_w_m2","diffuse_w_m2","total_w_m2","source_w_m3","surface_flux_w_m2"],
+          "additionalProperties":{
+            "type":"object","required":["units","location","artifact_path"],
+            "properties":{
+              "units":{"enum":["W/m^2","W/m^3","umol/m^2/s","1","m","m^2","m^3"]},
+              "location":{"enum":["cell_center","face_center","plane","index"]},
+              "artifact_path":{"const":"fields/light.npz"}
+            }
+          }
+        }
+      },
+      "additionalProperties":false
+    },
+    {
+      "title": "Simulation Results & Diagnostics Contract (Provisional)",
+      "description": "Canonical SI-unit summary and field-pointer contract for polyhouse simulation outputs.",
+      "x-contract-version": "0.1.0-provisional",
+      "x-status": "provisional",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "case_id",
+        "timestamp_utc",
+        "fields",
+        "diagnostics"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0-provisional"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fields": {
+          "type": "object",
+          "x-provisional": true,
+          "description": "References to computed spatial field artifacts and SI unit definitions.",
+          "properties": {
+            "temperature": {
+              "$ref": "#/$defs/field_descriptor"
+            },
+            "relative_humidity": {
+              "$ref": "#/$defs/field_descriptor"
+            },
+            "velocity": {
+              "$ref": "#/$defs/field_descriptor"
+            },
+            "pressure": {
+              "$ref": "#/$defs/field_descriptor"
+            },
+            "solar_radiation": {
+              "$ref": "#/$defs/field_descriptor"
+            },
+            "canopy_par": {
+              "$ref": "#/$defs/field_descriptor"
+            }
+          }
+        },
+        "derived_metrics": {
+          "type": "object",
+          "x-provisional": true,
+          "properties": {
+            "ventilation_rate_m3_s": {
+              "type": "number"
+            },
+            "air_changes_per_hour": {
+              "type": "number"
+            },
+            "hotspot_volume_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stagnant_air_volume_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "mean_canopy_temperature_k": {
+              "type": "number"
+            },
+            "mean_canopy_relative_humidity_fraction": {
+              "type": "number"
+            }
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "x-provisional": true,
+          "required": [
+            "converged",
+            "conservation"
+          ],
+          "properties": {
+            "converged": {
+              "type": "boolean"
+            },
+            "iterations_completed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "final_residuals": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "conservation": {
+              "type": "object",
+              "properties": {
+                "mass_imbalance_kg_s": {
+                  "type": "number"
+                },
+                "energy_imbalance_w": {
+                  "type": "number"
+                },
+                "moisture_imbalance_kg_s": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "fields",
+        "diagnostics",
+        "timestamp_utc",
+        "schema_version",
+        "run_id",
+        "case_id"
+      ],
+      "properties": {
+        "fields": {
+          "type": "object",
+          "required": [
+            "velocity",
+            "pressure"
+          ],
+          "properties": {
+            "velocity": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/field_descriptor"
+                },
+                {
+                  "properties": {
+                    "units": {
+                      "const": "m/s"
+                    }
+                  }
+                }
+              ]
+            },
+            "pressure": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/field_descriptor"
+                },
+                {
+                  "properties": {
+                    "units": {
+                      "const": "Pa"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "required": [
+            "converged",
+            "checks",
+            "iterations",
+            "runtime_s",
+            "metrics",
+            "patch_rates",
+            "final_residuals"
+          ],
+          "properties": {
+            "converged": {
+              "type": "boolean"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "metrics": {
+              "type": "object",
+              "required": [
+                "exchange_m3_s",
+                "air_changes_per_hour",
+                "mass_imbalance_kg_s",
+                "mean_speed_m_s"
+              ]
+            }
+          }
+        },
+        "timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "schema_version": {
+          "const": "1.0.0-airflow"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run_[0-9]{6,}$"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
-  }
+  ],
+  "title": "Polyhouse results with steady airflow v1"
 }

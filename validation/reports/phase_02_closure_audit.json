@@ -1,0 +1,720 @@
+{
+  "kind": "archived_numerical_verification",
+  "runs": [
+    {
+      "run": "artifacts/runs/run_000012",
+      "manifest_sha256": "533967c009af9d97afe5ba75201463877f69b7fef2a9e5726cd0ad7b9de687ec",
+      "native_phi_sha256": "9cfb22f63f61a464e3c055a3857310782d29d8a927a1555dbda083b727acde63",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 1400,
+      "final_window_max_residual": 1.381253608315421e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 6.135761932110204e-10,
+      "exchange_m3_s": 1.345129984312543,
+      "native_mass_imbalance_kg_s": 6.394884621840901e-15,
+      "native_mass_imbalance_relative": 3.961751340279783e-15,
+      "reported_metrics": {
+        "iteration": 1400.0,
+        "inflow_m3_s": 1.3451299843125404,
+        "outflow_m3_s": 1.3451299843125457,
+        "exchange_m3_s": 1.345129984312543,
+        "air_changes_per_hour": 16.814124803906786,
+        "mass_imbalance_kg_s": 6.394884621840901e-15,
+        "mass_imbalance_relative": 3.961751340279783e-15,
+        "min_speed_m_s": 0.00214544067759383,
+        "max_speed_m_s": 1.0381937895155358,
+        "mean_speed_m_s": 0.16897662605403044,
+        "stagnant_volume_fraction": 0.03679269654206025,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.22447317944863027,
+        "crop_std_m_s": 0.16973135301320402,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.38171822367487307,
+        "mass_in_kg_s": 1.6141559811750483,
+        "mass_out_kg_s": 1.6141559811750548
+      },
+      "recomputed_stagnant_volume_fraction": 0.03679269654206025,
+      "effective_cell_size_m": 0.3999407582929725,
+      "wall_log_sha256": "adfb6aa39696de825b68f616a983e07e356ca6123a6234115428b935851f5881",
+      "wall_y_plus": {
+        "vent_side_1_closed": {
+          "min": 157.1986648663063,
+          "max": 446.398802469338,
+          "average": 253.4740659289559
+        },
+        "ground": {
+          "min": 29.33611485182542,
+          "max": 541.7829396622875,
+          "average": 151.8297223432323
+        },
+        "sidewalls": {
+          "min": 58.127070917995,
+          "max": 1103.704515984678,
+          "average": 403.6445487568756
+        },
+        "endwalls": {
+          "min": 89.77411096739264,
+          "max": 741.9059753689902,
+          "average": 377.1592976701816
+        },
+        "roof": {
+          "min": 161.4889453527355,
+          "max": 1256.195584596372,
+          "average": 437.5546096473372
+        }
+      },
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000013",
+      "manifest_sha256": "acac9acc335cfecfff94cf8e99eaff1cf1d596bbfa104204ae15951a8bdaa061",
+      "native_phi_sha256": "45cc966faf2e3b76888f8890b56b8c4e1c6be286a7ee64333d040e2d6dbc4701",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 50,
+      "final_window_max_residual": 0.0,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 0.0,
+      "exchange_m3_s": 0.0,
+      "native_mass_imbalance_kg_s": 0.0,
+      "native_mass_imbalance_relative": 0.0,
+      "reported_metrics": {
+        "iteration": 50.0,
+        "inflow_m3_s": 0.0,
+        "outflow_m3_s": 0.0,
+        "exchange_m3_s": 0.0,
+        "air_changes_per_hour": 0.0,
+        "mass_imbalance_kg_s": 0.0,
+        "mass_imbalance_relative": 0.0,
+        "min_speed_m_s": 0.0,
+        "max_speed_m_s": 0.0,
+        "mean_speed_m_s": 0.0,
+        "stagnant_volume_fraction": 1.0,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 0.0,
+        "crop_mean_m_s": 0.0,
+        "crop_std_m_s": 0.0,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.0,
+        "mass_in_kg_s": 0.0,
+        "mass_out_kg_s": 0.0
+      },
+      "recomputed_stagnant_volume_fraction": 1.0,
+      "effective_cell_size_m": 0.3999407582929725,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000014",
+      "manifest_sha256": "1759a170d892e1b4a7fbf5be5c62496fc1979eed0732de9fcd1e7c245559d1e1",
+      "native_phi_sha256": "3f59c8381308eab8daac3acb44d732ab2c02bf1ce87502c2d5cd1e4723d1aecb",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 1400,
+      "final_window_max_residual": 8.264520040779521e-11,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 1.6564962540873118e-08,
+      "exchange_m3_s": 1.3544683507371187,
+      "native_mass_imbalance_kg_s": 1.5454304502782178e-14,
+      "native_mass_imbalance_relative": 9.508222970764187e-15,
+      "reported_metrics": {
+        "iteration": 1400.0,
+        "inflow_m3_s": 1.354468350737125,
+        "outflow_m3_s": 1.3544683507371125,
+        "exchange_m3_s": 1.3544683507371187,
+        "air_changes_per_hour": 16.930854384213983,
+        "mass_imbalance_kg_s": 1.4921397450962105e-14,
+        "mass_imbalance_relative": 9.18035321315163e-15,
+        "min_speed_m_s": 0.007054278483567957,
+        "max_speed_m_s": 1.082886876251095,
+        "mean_speed_m_s": 0.19025073039105547,
+        "stagnant_volume_fraction": 0.022557072079313564,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.23236455614198645,
+        "crop_std_m_s": 0.1500187700207005,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.4410798319955793,
+        "mass_in_kg_s": 1.6253620208845498,
+        "mass_out_kg_s": 1.625362020884535
+      },
+      "recomputed_stagnant_volume_fraction": 0.022557072079313564,
+      "effective_cell_size_m": 0.3026589461924862,
+      "wall_log_sha256": "9d53068d3f555f39681e44c39ec4533cc12fc506fba468e9dad542fd5c4f8b48",
+      "wall_y_plus": {
+        "vent_side_1_closed": {
+          "min": 119.2997389997157,
+          "max": 410.0374944793503,
+          "average": 215.7246785247465
+        },
+        "ground": {
+          "min": 22.7532259514339,
+          "max": 486.7437467582081,
+          "average": 117.0017708794758
+        },
+        "sidewalls": {
+          "min": 51.95020723863249,
+          "max": 760.0644153043884,
+          "average": 236.8335408148619
+        },
+        "endwalls": {
+          "min": 86.4186095284778,
+          "max": 595.0405404735436,
+          "average": 243.8436870311527
+        },
+        "roof": {
+          "min": 90.22783193527188,
+          "max": 661.1881455462452,
+          "average": 315.1916976235033
+        }
+      },
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000024",
+      "manifest_sha256": "f1bb8d3ead6ce3889e1303ecd383857affd55e27e72176ca154ad54a4d5d41a2",
+      "native_phi_sha256": "fb2dcc6026090a59da6d230b9de31569e74f0c260ef215be5942d8a1bb757cb1",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 4200,
+      "final_window_max_residual": 5.601747346904743e-08,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 1.4954443384734346e-05,
+      "exchange_m3_s": 1.3538858380720695,
+      "native_mass_imbalance_kg_s": 1.0045297926808416e-13,
+      "native_mass_imbalance_relative": 6.183004039390665e-14,
+      "reported_metrics": {
+        "iteration": 4200.0,
+        "inflow_m3_s": 1.3538858380721113,
+        "outflow_m3_s": 1.3538858380720282,
+        "exchange_m3_s": 1.3538858380720697,
+        "air_changes_per_hour": 16.92357297590087,
+        "mass_imbalance_kg_s": 9.965361869035405e-14,
+        "mass_imbalance_relative": 6.133802415735037e-14,
+        "min_speed_m_s": 0.005321929300038544,
+        "max_speed_m_s": 1.0931650819067666,
+        "mean_speed_m_s": 0.20063133264941008,
+        "stagnant_volume_fraction": 0.021513652435428212,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.25000614397278553,
+        "crop_std_m_s": 0.16216100630889507,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.643122934050435,
+        "mass_in_kg_s": 1.6246630056865334,
+        "mass_out_kg_s": 1.6246630056864337
+      },
+      "recomputed_stagnant_volume_fraction": 0.021513652435428212,
+      "effective_cell_size_m": 0.20940720966970683,
+      "wall_log_sha256": "eb4fb6c49676c284947904c0c37649c5f5c399f0bec0e9354a953ac10172923c",
+      "wall_y_plus": {
+        "vent_side_1_closed": {
+          "min": 60.38799766675508,
+          "max": 303.9149880121385,
+          "average": 116.1533424178493
+        },
+        "ground": {
+          "min": 15.67317558364677,
+          "max": 331.4646589586933,
+          "average": 78.21384592576004
+        },
+        "sidewalls": {
+          "min": 32.28636701637524,
+          "max": 641.8749847759112,
+          "average": 165.0805002028693
+        },
+        "endwalls": {
+          "min": 38.72665159729738,
+          "max": 399.7885607572345,
+          "average": 169.1629831272057
+        },
+        "roof": {
+          "min": 42.17887562935382,
+          "max": 563.3114575649173,
+          "average": 201.4968312689963
+        }
+      },
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000026",
+      "manifest_sha256": "b125d08a59bacb6c7e3ff997486465baaf6ef60bc70019cd40d7c3d6cab457a4",
+      "native_phi_sha256": "7ecdda9e98189ddbc412234ae34743990d9bdf620e18fe1635c177c91a34280f",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true,
+        "profile": true
+      },
+      "iterations": 2200,
+      "final_window_max_residual": 1.089905041759874e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 4.5628760270285793e-10,
+      "exchange_m3_s": 1.861111111110884e-07,
+      "native_mass_imbalance_kg_s": 7.029314671026625e-20,
+      "native_mass_imbalance_relative": 3.147454330310318e-13,
+      "reported_metrics": {
+        "iteration": 2200.0,
+        "inflow_m3_s": 1.8611111111105904e-07,
+        "outflow_m3_s": 1.8611111111111767e-07,
+        "exchange_m3_s": 1.8611111111108834e-07,
+        "air_changes_per_hour": 16.74999999999795,
+        "mass_imbalance_kg_s": 7.035667418131032e-20,
+        "mass_imbalance_relative": 3.150298843939157e-13,
+        "relative_l2": 0.0034232566239418612,
+        "expected_m3_s": 1.8518518518518526e-07,
+        "mean_speed_m_s": 0.0009305555555555445
+      },
+      "analytical_channel": {
+        "sample_count": 2400,
+        "excluded_samples": 0,
+        "reference": "exact plane Poiseuille velocity at all cell centres",
+        "relative_vector_l2": 0.0034232566239418612,
+        "vector_rmse_m_s": 3.472222222211173e-06,
+        "mean_vector_error_m_s": 3.472222222211173e-06,
+        "axial_bias_m_s": 3.472222222211173e-06,
+        "expected_exchange_m3_s": 1.8518518518518526e-07,
+        "relative_discharge_error": 0.004999999999876919,
+        "measurement_uncertainty": null,
+        "uncertainty_note": "analytical reference, not experimental measurements"
+      },
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000028",
+      "manifest_sha256": "7b6eb5729942d3a9f9a1289d1bbd3123d7c394c380c58e0c5d676d1be66e8cf0",
+      "native_phi_sha256": "d385879ada304f9b3cad1204e04def2c85497d2097bdb12ec2512b6bae42c225",
+      "archive_validation": "passed",
+      "converged": false,
+      "checks": {
+        "residuals": false,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3000,
+      "final_window_max_residual": 0.0001579634765061793,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 0.006140983340815662,
+      "exchange_m3_s": 1.3496914865413197,
+      "native_mass_imbalance_kg_s": 3.305355988914016e-12,
+      "native_mass_imbalance_relative": 2.0408095861601017e-12,
+      "reported_metrics": {
+        "iteration": 3000.0,
+        "inflow_m3_s": 1.3496914865399423,
+        "outflow_m3_s": 1.349691486542697,
+        "exchange_m3_s": 1.3496914865413197,
+        "air_changes_per_hour": 16.871143581766496,
+        "mass_imbalance_kg_s": 3.305622442439926e-12,
+        "mass_imbalance_relative": 2.0409741012416137e-12,
+        "min_speed_m_s": 0.005324649142594439,
+        "max_speed_m_s": 1.1333351185050797,
+        "mean_speed_m_s": 0.1923615685790405,
+        "stagnant_volume_fraction": 0.024593490892295178,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.2270972357460242,
+        "crop_std_m_s": 0.1318078977584493,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.5525726792940405,
+        "mass_in_kg_s": 1.6196297838479308,
+        "mass_out_kg_s": 1.6196297838512363
+      },
+      "recomputed_stagnant_volume_fraction": 0.024593490892295178,
+      "effective_cell_size_m": 0.20940720966970683,
+      "wall_log_sha256": "158aa292aafe750be29d03f33e997a0b406f162d907aa3d6c297b7eb6bdeab59",
+      "wall_y_plus": {
+        "vent_side_1_closed": {
+          "min": 58.6806740494069,
+          "max": 297.3404765618444,
+          "average": 109.8280008687487
+        },
+        "ground": {
+          "min": 13.01621303260371,
+          "max": 341.1994339649701,
+          "average": 79.06428636482376
+        },
+        "sidewalls": {
+          "min": 26.68779767621523,
+          "max": 671.5738328124481,
+          "average": 158.8400323257562
+        },
+        "endwalls": {
+          "min": 34.72250690421006,
+          "max": 424.9648101955019,
+          "average": 166.0101931911738
+        },
+        "roof": {
+          "min": 44.81886225126397,
+          "max": 493.8012930952875,
+          "average": 203.8939652664156
+        }
+      },
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000030",
+      "manifest_sha256": "4cb1d37c0361a8718a889aa686c72e26a0001f0361f178f193dd1cb3874f74ef",
+      "native_phi_sha256": "3f59c8381308eab8daac3acb44d732ab2c02bf1ce87502c2d5cd1e4723d1aecb",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 1400,
+      "final_window_max_residual": 8.264520040779521e-11,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 1.6564962540873118e-08,
+      "exchange_m3_s": 1.3544683507371187,
+      "native_mass_imbalance_kg_s": 1.5454304502782178e-14,
+      "native_mass_imbalance_relative": 9.508222970764187e-15,
+      "reported_metrics": {
+        "iteration": 1400.0,
+        "inflow_m3_s": 1.354468350737125,
+        "outflow_m3_s": 1.3544683507371125,
+        "exchange_m3_s": 1.3544683507371187,
+        "air_changes_per_hour": 16.930854384213983,
+        "mass_imbalance_kg_s": 1.4921397450962105e-14,
+        "mass_imbalance_relative": 9.18035321315163e-15,
+        "min_speed_m_s": 0.007054278483567957,
+        "max_speed_m_s": 1.082886876251095,
+        "mean_speed_m_s": 0.19025073039105547,
+        "stagnant_volume_fraction": 0.022557072079313564,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.23236455614198645,
+        "crop_std_m_s": 0.1500187700207005,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.4410798319955793,
+        "mass_in_kg_s": 1.6253620208845498,
+        "mass_out_kg_s": 1.625362020884535
+      },
+      "recomputed_stagnant_volume_fraction": 0.022557072079313564,
+      "effective_cell_size_m": 0.3026589461924862,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000031",
+      "manifest_sha256": "41f399a86ecacef9f89e60e14838bb6343927bf8782aeab4b7773d36b9899a88",
+      "native_phi_sha256": "f64b73241383acd180643eb70791f7d379c06584655a3f042e45c1b1dc145e42",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3500,
+      "final_window_max_residual": 1.37803276829737e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 2.371993093435376e-10,
+      "exchange_m3_s": 1.1991565910380775,
+      "native_mass_imbalance_kg_s": 5.6754601018838e-14,
+      "native_mass_imbalance_relative": 3.944063786372412e-14,
+      "reported_metrics": {
+        "iteration": 3500.0,
+        "inflow_m3_s": 1.1991565910380537,
+        "outflow_m3_s": 1.199156591038101,
+        "exchange_m3_s": 1.1991565910380775,
+        "air_changes_per_hour": 14.98945738797597,
+        "mass_imbalance_kg_s": 5.6754601018838e-14,
+        "mass_imbalance_relative": 3.944063786372412e-14,
+        "min_speed_m_s": 0.005738756153266983,
+        "max_speed_m_s": 1.5846609269968663,
+        "mean_speed_m_s": 0.12105421562830898,
+        "stagnant_volume_fraction": 0.2650484940551535,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.15847602564813873,
+        "crop_std_m_s": 0.18234961132274988,
+        "crop_area_m2": 71.99999999999999,
+        "pressure_range_pa": 1.1089422564990292,
+        "mass_in_kg_s": 1.4389879092456643,
+        "mass_out_kg_s": 1.4389879092457212
+      },
+      "recomputed_stagnant_volume_fraction": 0.2650484940551535,
+      "effective_cell_size_m": 0.6648476489858749,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000032",
+      "manifest_sha256": "8468527ea762cd0fe9d8d0b9a16f2bb56f8c55ea4fc08842a7011e4ac5608270",
+      "native_phi_sha256": "3663a7f4691da67a19b3079abecd98305a20d4c439c1c88207d442d88cf7a843",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3500,
+      "final_window_max_residual": 1.071825140809328e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 1.4837840951322994e-10,
+      "exchange_m3_s": 1.2615284644715292,
+      "native_mass_imbalance_kg_s": 8.260059303211165e-14,
+      "native_mass_imbalance_relative": 5.456383226009349e-14,
+      "reported_metrics": {
+        "iteration": 3500.0,
+        "inflow_m3_s": 1.2615284644715636,
+        "outflow_m3_s": 1.2615284644714948,
+        "exchange_m3_s": 1.2615284644715292,
+        "air_changes_per_hour": 15.769105805894116,
+        "mass_imbalance_kg_s": 8.260059303211165e-14,
+        "mass_imbalance_relative": 5.456383226009349e-14,
+        "min_speed_m_s": 0.006920991925612901,
+        "max_speed_m_s": 1.0718910539920792,
+        "mean_speed_m_s": 0.1075760841862327,
+        "stagnant_volume_fraction": 0.27868361220195825,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.17643009237223328,
+        "crop_std_m_s": 0.19252395896368388,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.47305961098993476,
+        "mass_in_kg_s": 1.5138341573658762,
+        "mass_out_kg_s": 1.5138341573657936
+      },
+      "recomputed_stagnant_volume_fraction": 0.27868361220195825,
+      "effective_cell_size_m": 0.396649514884306,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000033",
+      "manifest_sha256": "58f0c25d75c8d8ba52e8b905137b293f6b7821650111c511891f39e2a92c1edc",
+      "native_phi_sha256": "a89a21808b3f31029408b4e248c2aa9b763138cffb5757b18d4a0a05cba6e3ff",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 1400,
+      "final_window_max_residual": 1.764870125768637e-08,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 4.063785681158174e-06,
+      "exchange_m3_s": 1.3569835838382587,
+      "native_mass_imbalance_kg_s": 1.3844925206285552e-12,
+      "native_mass_imbalance_relative": 8.502267683493871e-13,
+      "reported_metrics": {
+        "iteration": 1400.0,
+        "inflow_m3_s": 1.3569835838388355,
+        "outflow_m3_s": 1.356983583837682,
+        "exchange_m3_s": 1.3569835838382587,
+        "air_changes_per_hour": 16.96229479797823,
+        "mass_imbalance_kg_s": 1.3842260671026452e-12,
+        "mass_imbalance_relative": 8.500631373316139e-13,
+        "min_speed_m_s": 0.0052897092064864175,
+        "max_speed_m_s": 1.1897183381119332,
+        "mean_speed_m_s": 0.1926164533896343,
+        "stagnant_volume_fraction": 0.025692690926016316,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.2405908855122051,
+        "crop_std_m_s": 0.15426013942206107,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.6876382791950202,
+        "mass_in_kg_s": 1.6283803006066027,
+        "mass_out_kg_s": 1.6283803006052184
+      },
+      "recomputed_stagnant_volume_fraction": 0.025692690926016316,
+      "effective_cell_size_m": 0.26659939381023656,
+      "wall_log_sha256": "2d988c49b812a97d74acbe45787baf011a1c194fd0a130e3bb8d48f58f0fd9a8",
+      "wall_y_plus": {
+        "vent_side_1_closed": {
+          "min": 96.58651174873623,
+          "max": 462.9913143508737,
+          "average": 195.401773043032
+        },
+        "ground": {
+          "min": 20.99866213939919,
+          "max": 534.6244838005042,
+          "average": 106.8669848938022
+        },
+        "sidewalls": {
+          "min": 27.22376043749468,
+          "max": 622.5743836536232,
+          "average": 170.9105123606987
+        },
+        "endwalls": {
+          "min": 29.27928178812382,
+          "max": 517.3962132365152,
+          "average": 141.3425186635711
+        },
+        "roof": {
+          "min": 28.5722539303235,
+          "max": 445.4611517826052,
+          "average": 149.1221701996111
+        }
+      },
+      "bounding_messages": 2
+    },
+    {
+      "run": "artifacts/runs/run_000034",
+      "manifest_sha256": "57353c119b0c7e6cca78055e3ba9b96f12ed9d833f2e4cbc941e77809d058916",
+      "native_phi_sha256": "f5613b9f9c696609d4ed148ddc1a0f6c71e8d4d72e8dd8742c7f2e84d9b9b530",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3500,
+      "final_window_max_residual": 1.08134033045362e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 3.0104033415573234e-10,
+      "exchange_m3_s": 1.499522158631966,
+      "native_mass_imbalance_kg_s": 1.945110739143274e-14,
+      "native_mass_imbalance_relative": 1.0809614293606115e-14,
+      "reported_metrics": {
+        "iteration": 3500.0,
+        "inflow_m3_s": 1.4995221586319583,
+        "outflow_m3_s": 1.4995221586319742,
+        "exchange_m3_s": 1.4995221586319663,
+        "air_changes_per_hour": 18.744026982899577,
+        "mass_imbalance_kg_s": 1.9184653865522703e-14,
+        "mass_imbalance_relative": 1.0661537385474524e-14,
+        "min_speed_m_s": 0.004655326865163479,
+        "max_speed_m_s": 1.0713918061995646,
+        "mean_speed_m_s": 0.16672564739029724,
+        "stagnant_volume_fraction": 0.038214144196143406,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.16593558726805016,
+        "crop_std_m_s": 0.10322147480012636,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.4795717983678397,
+        "mass_in_kg_s": 1.79942659035835,
+        "mass_out_kg_s": 1.799426590358369
+      },
+      "recomputed_stagnant_volume_fraction": 0.038214144196143406,
+      "effective_cell_size_m": 0.3970226566987862,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000035",
+      "manifest_sha256": "41569fe777e9c4c69bfd8ea1c4a470f07dac14bfd9d7f2bbd6c67e0768c4a8c0",
+      "native_phi_sha256": "1da7e4570e774ce979b37058112dcfc5a5c2a49781fd7608fc01433849d90459",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3500,
+      "final_window_max_residual": 3.140468652995559e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 8.398816466397781e-10,
+      "exchange_m3_s": 0.7106427631061232,
+      "native_mass_imbalance_kg_s": 6.914468997365474e-14,
+      "native_mass_imbalance_relative": 8.108233555519734e-14,
+      "reported_metrics": {
+        "iteration": 3500.0,
+        "inflow_m3_s": 0.7106427631060943,
+        "outflow_m3_s": 0.710642763106152,
+        "exchange_m3_s": 0.7106427631061232,
+        "air_changes_per_hour": 8.883034538826541,
+        "mass_imbalance_kg_s": 6.927791673660977e-14,
+        "mass_imbalance_relative": 8.123856356204742e-14,
+        "min_speed_m_s": 0.007272024031522631,
+        "max_speed_m_s": 1.1077588996130965,
+        "mean_speed_m_s": 0.13771097025802936,
+        "stagnant_volume_fraction": 0.06909307893450657,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.1618165107643108,
+        "crop_std_m_s": 0.10689406024122342,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.24421997481368285,
+        "mass_in_kg_s": 0.8527713157273131,
+        "mass_out_kg_s": 0.8527713157273824
+      },
+      "recomputed_stagnant_volume_fraction": 0.06909307893450657,
+      "effective_cell_size_m": 0.39590741864230705,
+      "bounding_messages": 0
+    },
+    {
+      "run": "artifacts/runs/run_000036",
+      "manifest_sha256": "db7bb5b8461b33aa7d4a4577fe286e273338ab7e004e39140eb8f105ffd9e36e",
+      "native_phi_sha256": "f0ea8d86025305fbb5603b80d8e10b60edaf05adb982735ac7e710ce57743141",
+      "archive_validation": "passed",
+      "converged": true,
+      "checks": {
+        "residuals": true,
+        "mass_absolute": true,
+        "mass_relative": true,
+        "flow_stability": true
+      },
+      "iterations": 3500,
+      "final_window_max_residual": 1.112919093080735e-12,
+      "native_flow_stability_passed": true,
+      "max_directional_range_over_existing_limit": 2.687001331373781e-11,
+      "exchange_m3_s": 1.3304488646327028,
+      "native_mass_imbalance_kg_s": 1.7053025658242404e-14,
+      "native_mass_imbalance_relative": 1.068124833127286e-14,
+      "reported_metrics": {
+        "iteration": 3500.0,
+        "inflow_m3_s": 1.3304488646327102,
+        "outflow_m3_s": 1.330448864632696,
+        "exchange_m3_s": 1.330448864632703,
+        "air_changes_per_hour": 16.630610807908788,
+        "mass_imbalance_kg_s": 1.7053025658242404e-14,
+        "mass_imbalance_relative": 1.0681248331272858e-14,
+        "min_speed_m_s": 0.003123748435576304,
+        "max_speed_m_s": 1.0181124749835675,
+        "mean_speed_m_s": 0.16572608365527464,
+        "stagnant_volume_fraction": 0.04073022217561653,
+        "volume_m3": 288.0,
+        "pressure_scale_reynolds": 1032795.5589886445,
+        "crop_mean_m_s": 0.22030225428967928,
+        "crop_std_m_s": 0.1678231697904262,
+        "crop_area_m2": 72.0,
+        "pressure_range_pa": 0.36099059157735414,
+        "mass_in_kg_s": 1.596538637559252,
+        "mass_out_kg_s": 1.5965386375592352
+      },
+      "recomputed_stagnant_volume_fraction": 0.04073022217561653,
+      "effective_cell_size_m": 0.3999407582929725,
+      "bounding_messages": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0-geometry",
+  "case_id": "airflow_opening",
+  "units_system": "SI",
+  "coordinate_system": "cartesian_3d_right_handed_z_up",
+  "azimuth_rad": 0.0,
+  "structure": {
+    "roof_type": "gable",
+    "length_m": 12,
+    "width_m": 6,
+    "eave_height_m": 3,
+    "ridge_height_m": 5
+  },
+  "vents": [
+    {
+      "vent_id": "side_1",
+      "parent_surface": "side_left",
+      "vent_type": "area_controlled",
+      "u_m": 2,
+      "v_m": 1,
+      "width_m": 1,
+      "height_m": 1,
+      "opening_fraction": 1.0
+    },
+    {
+      "vent_id": "return_side",
+      "parent_surface": "side_right",
+      "vent_type": "area_controlled",
+      "u_m": 2,
+      "v_m": 1,
+      "width_m": 3,
+      "height_m": 1,
+      "opening_fraction": 1.0
+    }
+  ]
+}

@@ -1,80 +1,287 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://polyhouse-digital-twin.local/contracts/mesh.schema.json",
-  "title": "Computational Mesh Metadata Contract (Provisional)",
-  "description": "Canonical metadata contract describing discretized polyhouse computational domains, boundary tags, and mesh quality checks.",
-  "x-contract-version": "0.1.0-provisional",
-  "x-status": "provisional",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "mesh_id",
-    "case_id",
-    "units",
-    "coordinate_frame",
-    "topology",
-    "boundaries"
-  ],
-  "properties": {
-    "schema_version": { "type": "string", "const": "0.1.0-provisional" },
-    "mesh_id": { "type": "string", "minLength": 1 },
-    "case_id": { "type": "string", "minLength": 1 },
-    "units": { "type": "string", "const": "m" },
-    "coordinate_frame": { "type": "string", "const": "cartesian_3d_right_handed_z_up" },
-    "format": {
-      "type": "string",
-      "description": "Provisional mesh serialization format (e.g., vtk, xdmf, msh, openfoam_polymesh).",
-      "x-provisional": true
-    },
-    "artifact_path": { "type": "string" },
-    "topology": {
+  "title": "Polyhouse mesh contract: geometry v1 and provisional simulation",
+  "x-status": "mixed: geometry v1; simulation provisional",
+  "oneOf": [
+    {
+      "title": "Computational Mesh Metadata Contract (Provisional)",
+      "description": "Canonical metadata contract describing discretized polyhouse computational domains, boundary tags, and mesh quality checks.",
+      "x-contract-version": "0.1.0-provisional",
+      "x-status": "provisional",
       "type": "object",
-      "required": ["node_count", "cell_count"],
+      "required": [
+        "schema_version",
+        "mesh_id",
+        "case_id",
+        "units",
+        "coordinate_frame",
+        "topology",
+        "boundaries"
+      ],
       "properties": {
-        "node_count": { "type": "integer", "minimum": 1 },
-        "cell_count": { "type": "integer", "minimum": 1 },
-        "cell_types": {
-          "type": "array",
-          "items": { "type": "string" },
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0-provisional"
+        },
+        "mesh_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "string",
+          "const": "m"
+        },
+        "coordinate_frame": {
+          "type": "string",
+          "const": "cartesian_3d_right_handed_z_up"
+        },
+        "format": {
+          "type": "string",
+          "description": "Provisional mesh serialization format (e.g., vtk, xdmf, msh, openfoam_polymesh).",
           "x-provisional": true
         },
-        "bounding_box_m": {
+        "artifact_path": {
+          "type": "string"
+        },
+        "topology": {
           "type": "object",
+          "required": [
+            "node_count",
+            "cell_count"
+          ],
           "properties": {
-            "min": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-            "max": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+            "node_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cell_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cell_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-provisional": true
+            },
+            "bounding_box_m": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "max": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            }
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "description": "Named boundary patches mapped to physical surfaces/openings.",
+          "items": {
+            "type": "object",
+            "required": [
+              "boundary_id",
+              "patch_role",
+              "face_count"
+            ],
+            "properties": {
+              "boundary_id": {
+                "type": "string"
+              },
+              "patch_role": {
+                "type": "string",
+                "examples": [
+                  "ground",
+                  "cladding_roof",
+                  "cladding_wall",
+                  "vent_opening",
+                  "inlet_farfield",
+                  "outlet_farfield",
+                  "canopy_zone"
+                ],
+                "x-provisional": true
+              },
+              "face_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "area_m2": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "quality_metrics": {
+          "type": "object",
+          "x-provisional": true,
+          "properties": {
+            "max_skewness": {
+              "type": "number"
+            },
+            "max_non_orthogonality_deg": {
+              "type": "number"
+            },
+            "max_aspect_ratio": {
+              "type": "number"
+            },
+            "min_cell_volume_m3": {
+              "type": "number"
+            },
+            "passed": {
+              "type": "boolean"
+            }
           }
         }
       }
     },
-    "boundaries": {
-      "type": "array",
-      "description": "Named boundary patches mapped to physical surfaces/openings.",
-      "items": {
-        "type": "object",
-        "required": ["boundary_id", "patch_role", "face_count"],
-        "properties": {
-          "boundary_id": { "type": "string" },
-          "patch_role": {
-            "type": "string",
-            "examples": ["ground", "cladding_roof", "cladding_wall", "vent_opening", "inlet_farfield", "outlet_farfield", "canopy_zone"],
-            "x-provisional": true
-          },
-          "face_count": { "type": "integer", "minimum": 0 },
-          "area_m2": { "type": "number", "minimum": 0 }
-        }
-      }
-    },
-    "quality_metrics": {
+    {
       "type": "object",
-      "x-provisional": true,
+      "required": [
+        "schema_version",
+        "mesh_id",
+        "case_id",
+        "units",
+        "coordinate_frame",
+        "topology",
+        "boundaries",
+        "groups",
+        "quality_metrics"
+      ],
       "properties": {
-        "max_skewness": { "type": "number" },
-        "max_non_orthogonality_deg": { "type": "number" },
-        "max_aspect_ratio": { "type": "number" },
-        "min_cell_volume_m3": { "type": "number" },
-        "passed": { "type": "boolean" }
-      }
+        "schema_version": {
+          "const": "1.0.0-geometry"
+        },
+        "mesh_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "const": "m"
+        },
+        "coordinate_frame": {
+          "const": "cartesian_3d_right_handed_z_up"
+        },
+        "topology": {
+          "type": "object",
+          "required": [
+            "node_count",
+            "cell_count",
+            "cell_types"
+          ],
+          "properties": {
+            "node_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cell_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cell_types": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "tetra",
+                  "triangle"
+                ]
+              }
+            }
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "boundary_id",
+              "patch_role",
+              "face_count",
+              "area_m2"
+            ],
+            "properties": {
+              "boundary_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "patch_role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "face_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "area_m2": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "groups": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "dimension",
+              "physical_id",
+              "entities"
+            ],
+            "properties": {
+              "dimension": {
+                "enum": [
+                  2,
+                  3
+                ]
+              },
+              "physical_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "entities": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "quality_metrics": {
+          "type": "object"
+        }
+      },
+      "x-contract-version": "1.0.0-geometry"
     }
-  }
+  ]
 }

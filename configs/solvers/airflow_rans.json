@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0-airflow-verification",
+  "purpose": "prescribed_pressure_numerical_verification",
+  "model": "kEpsilon",
+  "density_kg_m3": 1.2,
+  "dynamic_viscosity_pa_s": 1.8e-05,
+  "reference_pressure_pa": 101325.0,
+  "vent_pressures_pa": {
+    "vent_side_1": 1.0,
+    "vent_roof_1": 0.0
+  },
+  "max_iterations": 1400,
+  "timeout_s": 480.0,
+  "linear_tolerance": 1e-12,
+  "pressure_relaxation": 0.3,
+  "velocity_relaxation": 0.7,
+  "nonorthogonal_correctors": 2,
+  "residual_tolerance": 1e-07,
+  "mass_absolute_tolerance_kg_s": 1e-10,
+  "mass_relative_tolerance": 0.001,
+  "stability_window": 50,
+  "stability_relative_tolerance": 0.001,
+  "stability_absolute_tolerance_m3_s": 1e-10,
+  "stagnant_threshold_m_s": 0.05,
+  "crop_height_m": 1.5,
+  "laminar_reynolds_limit": 100.0,
+  "provenance": {
+    "density_kg_m3": {
+      "units": "kg/m^3",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Illustrative constant air density for numerical verification; not measured site air."
+    },
+    "dynamic_viscosity_pa_s": {
+      "units": "Pa s",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Illustrative constant air viscosity; nu=1.5e-5 m^2/s."
+    },
+    "reference_pressure_pa": {
+      "units": "Pa",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Reference atmosphere only; gauge pressure drives flow."
+    },
+    "vent_pressures_pa": {
+      "units": "Pa",
+      "source": "Controlled RANS verification design, docs/assumptions/phase_02_airflow.md",
+      "notes": "One pascal reservoir difference for controlled high-Re verification, independent of wind."
+    },
+    "max_iterations": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "timeout_s": {
+      "units": "s",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "linear_tolerance": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "pressure_relaxation": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "velocity_relaxation": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "nonorthogonal_correctors": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "residual_tolerance": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "mass_absolute_tolerance_kg_s": {
+      "units": "kg/s",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "mass_relative_tolerance": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "stability_window": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "stability_relative_tolerance": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "stability_absolute_tolerance_m3_s": {
+      "units": "m^3/s",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Explicit numerical verification setting; acceptance must not be relaxed to hide failure."
+    },
+    "stagnant_threshold_m_s": {
+      "units": "m/s",
+      "source": "Controlled RANS verification design, docs/assumptions/phase_02_airflow.md",
+      "notes": "Exploratory slow-flow mask roughly four percent of imposed ideal pressure speed. No crop-specific interpretation."
+    },
+    "crop_height_m": {
+      "units": "m",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Illustrative analysis height within the baseline canopy."
+    },
+    "laminar_reynolds_limit": {
+      "units": "1",
+      "source": "Project verification design; docs/mathematical_models/phase_02_airflow.md",
+      "notes": "Conservative project screening bound for this creeping-flow verification; not a universal transition criterion."
+    },
+    "turbulence_intensity": {
+      "units": "1",
+      "source": "Controlled RANS verification design, docs/assumptions/phase_02_airflow.md",
+      "notes": "Assumed five percent of the ideal pressure speed at incoming vents. Sensitivity unknown."
+    },
+    "turbulence_length_m": {
+      "units": "m",
+      "source": "Controlled RANS verification design, docs/assumptions/phase_02_airflow.md",
+      "notes": "Assumed seven percent of nominal 1 m opening height. No site data."
+    },
+    "turbulence_relaxation": {
+      "units": "1",
+      "source": "Controlled RANS verification design, docs/assumptions/phase_02_airflow.md",
+      "notes": "Conservative SIMPLE scalar under-relaxation for initial RANS study."
+    }
+  },
+  "turbulence_intensity": 0.05,
+  "turbulence_length_m": 0.07,
+  "turbulence_relaxation": 0.5
+}

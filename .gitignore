@@ -54,6 +54,8 @@ artifacts/runs/*
 *.foam
 processor*/
 postProcessing/
+# Keep Python source visible on case-insensitive filesystems.
+!engine/src/polyhouse/postprocessing/
 dynamicCode/
 
 # --- Raw & Large Processed Data (keep structure & small samples only) ---

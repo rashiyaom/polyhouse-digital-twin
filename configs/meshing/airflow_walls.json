@@ -1,0 +1,27 @@
+{
+  "units": "m; volume tolerance dimensionless; minimum cell volume m^3",
+  "source": "Phase 01 medium profile and wall y+ measurements from airflow run 014",
+  "notes": "Provisional sizes for 12 x 6 m example. Geometric volume tolerance 1e-8 relative accommodates CAD/roundoff for planar linear cells, not physical uncertainty. Positive volumes mandatory. Distances in meters from vent and canopy surfaces. Provisional shape screens per docs/assumptions/phase_01_geometry.md. Area and volume errors are relative. Non-orthogonality in degrees. Phase 02 sensitivity study. Extend medium local spacing to the roof and sidewalls with the highest wall y+ while retaining the vent and canopy refinement.",
+  "tolerances": {
+    "volume_relative": 1e-08,
+    "min_volume_m3": 0.0,
+    "area_relative": 1e-08,
+    "max_skewness": 0.999,
+    "max_non_orthogonality_deg": 85,
+    "max_aspect_ratio": 10
+  },
+  "profiles": {
+    "custom": {
+      "global_size_m": 1.0,
+      "local_size_m": 0.4,
+      "distance_min_m": 0.15,
+      "distance_max_m": 1.5,
+      "algorithm_3d": 1,
+      "random_seed": 1,
+      "refine_groups": [
+        "sidewalls",
+        "roof"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0-light",
+  "timestamp": "2026-03-20T12:00:00+05:30",
+  "site": {"latitude_deg": 18.52, "longitude_deg": 73.86, "elevation_m": 560,
+           "pressure_pa": 94800, "temperature_k": 298.15, "delta_t_s": 69},
+  "weather": {"mode":"clear_sky","source":"pvlib Ineichen clear sky, assumed turbidity for verification","linke_turbidity":3.0},
+  "cover": "polyethylene",
+  "materials": {
+    "polyethylene": {"tau":0.85, "rho":0.10, "alpha":0.05, "b":0.05},
+    "polycarbonate": {"tau":0.75, "rho":0.15, "alpha":0.10, "b":0.05},
+    "ground": {"tau":0, "rho":0.20, "alpha":0.80, "b":0},
+    "structure": {"tau":0, "rho":0.30, "alpha":0.70, "b":0}
+  },
+  "shade_percent": 25,
+  "shade_placement":"roof",
+  "shade_layers": {
+    "0": {"tau":1, "rho":0, "alpha":0, "b":0},
+    "25": {"tau":0.75, "rho":0.15, "alpha":0.10, "b":0},
+    "50": {"tau":0.50, "rho":0.30, "alpha":0.20, "b":0},
+    "75": {"tau":0.25, "rho":0.45, "alpha":0.30, "b":0},
+    "100": {"tau":0, "rho":0.60, "alpha":0.40, "b":0}
+  },
+  "structure_x_m":[2.85,3.15],
+  "crop":{"species":"generic verification crop","stage":"mature","lai":3,
+          "projection":0.5,"intercepted_absorptance":0.8},
+  "crop_plane_m":1.5,
+  "par_fraction":0.45,
+  "photons_umol_per_j_par":4.57,
+  "sampling":{"across":48,"sky_rings":4,"sky_sectors":12,"face_order":2,
+              "balance_relative":1e-10,"balance_absolute_w":1e-8},
+  "units":"SI; angles at input in deg; irradiance W/m^2; LAI, projection and optics dimensionless",
+  "source":"Controlled V0.3 scenario per docs/assumptions/phase_03_radiation.md and docs/decisions/phase_00_radiation_solver.md. All site, optical, crop and spectral values are design assumptions.",
+  "notes":"Illustrative Pune-area coordinates and fixed offset. No measured weather or manufacturer data. Gray PAR conversion, nominal ratings mapped to ideal normal transmission in this study only. Sampling tested separately."
+}

@@ -1,0 +1,16 @@
+{
+  "adapter": "openfoam_v2606",
+  "timeout": {
+    "value": 120.0,
+    "units": "s",
+    "source": "Project execution limit; not a physical or convergence parameter",
+    "notes": "Per native command. Increase explicitly for larger meshes; timeout remains a failed execution."
+  },
+  "package": {
+    "distribution": "OpenCFD OpenFOAM v2606",
+    "macos_packaging": "gerlero/openfoam-app v2.3.0",
+    "archive_sha256": "10fc647fe8438ba2b20539f0aade93556e69d825b50b57deb4dd9ac77c768d0e",
+    "source": "https://github.com/gerlero/openfoam-app/releases/tag/v2.3.0",
+    "notes": "Optional external runtime, not a Python dependency. Runtime banner must match v2606."
+  }
+}

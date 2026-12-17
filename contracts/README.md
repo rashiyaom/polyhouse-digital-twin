@@ -2,7 +2,10 @@
 
 Versioned JSON Schemas (Draft 2020-12) defining the canonical interfaces between `engine/`, `backend/`, `frontend/`, and stored run artifacts.
 
-> **Status:** All schemas are currently **PROVISIONAL (`0.1.0-provisional`)**. Unresolved specification fields are explicitly marked `"x-provisional": true` or `"status": "provisional"` and will be finalized during Phase 00–01.
+> Case, mesh and manifest contracts accept a dedicated `1.0.0-geometry` branch.
+> Run manifests and results support `1.0.0-airflow`. Legacy simulation branches remain provisional.
+> The geometry CLI also enforces cross-field constraints. See the
+> [decision record](../docs/decisions/phase_01_geometry.md).
 
 ## Contracts Inventory
 
@@ -14,5 +17,6 @@ Versioned JSON Schemas (Draft 2020-12) defining the canonical interfaces between
 | `run_manifest.schema.json` | Reproducibility provenance for an isolated run (`artifacts/runs/run_XXXXXX/manifest.json`): run ID, timestamps, git commit, solver version, input hashes, convergence status |
 
 ## Conventions
+- The `1.0.0-light` branches of run_manifest and results use the existing geometry and mesh contracts, a strict [Light input model](../engine/src/polyhouse/core/models/light.py) and [SI field mapping](../docs/architecture/radiation_thermal_handoff.md).
 - All physical quantities in contracts MUST use **SI units** unless a field explicitly documents an alternative unit suffix or metadata property.
 - Breaking changes to frozen schemas require a major version increment and an ADR in `docs/decisions/`.
