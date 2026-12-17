@@ -1498,6 +1498,8 @@ dependencies = [
     { name = "pvlib" },
     { name = "pydantic" },
     { name = "pyvista" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 
 [package.optional-dependencies]
@@ -1548,6 +1550,8 @@ requires-dist = [
     { name = "pyyaml", marker = "extra == 'scientific-candidates'", specifier = ">=6.0" },
     { name = "requests", marker = "python_full_version >= '3.12' and extra == 'agent-skills'", specifier = "==2.34.2" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
+    { name = "scipy", marker = "python_full_version < '3.12'", specifier = "==1.17.1" },
+    { name = "scipy", marker = "python_full_version >= '3.12'", specifier = "==1.18.1" },
     { name = "scipy", marker = "python_full_version >= '3.12' and extra == 'agent-skills'", specifier = "==1.18.1" },
     { name = "scipy", marker = "extra == 'scientific-candidates'", specifier = ">=1.12" },
     { name = "uncertainties", marker = "python_full_version >= '3.12' and extra == 'agent-skills'", specifier = "==3.2.3" },

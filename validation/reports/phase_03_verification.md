@@ -8,6 +8,26 @@ and isotropic sky integration, layered optics and finite Beer–Lambert rows.
 See the [model](../../docs/mathematical_models/phase_03_radiation.md)
 and [assumptions](../../docs/assumptions/phase_03_radiation.md).
 
+## Recheck before Phase 05
+
+**V0.3 remains accepted for controlled numerical use.** The SHA-256
+digests of the audit and concatenated run manifests matched the annotated
+`v0.3.0` tag. The [roof transfer check](../../scripts/verify_roof_transfer.py)
+revalidated the 13 archived runs (038–050), including source integrals
+and agreement with the audit. Maximum absolute shortwave residual was
+1.60071 × 10⁻¹⁰ W in the high sky resolution case. No simulations were
+repeated for the archive check.
+
+| Roadmap and phase criterion | Status | Current evidence |
+|---|---|---|
+| Solar position within 0.1° | PASSED | `test_spa_reference` reran the published angle comparison below. |
+| Angular cover and shade transmission | PASSED | `test_optics_and_paths` now also checks a nonzero net angular modifier, opening bypass and optical closure. |
+| Spatial PAR and structural shadow | PASSED | `test_transparent_budget` checks the complete crop-plane PAR array against the 1 m strip footprint. `test_sky_and_canopy` checks penetration at multiple depths. |
+| Radiation power and mapping | PASSED | All 13 archives passed the original roundoff checks and the CLI test rejected corrupted fields. |
+
+Experimental validation and the sampling limits below remain open.
+See the [thermal gate review](phase_04_verification.md) for the combined test scope.
+
 ## Baseline run 000038
 
 The theoretical Pune-area example at 2026-03-20 12:00 UTC+05:30 uses

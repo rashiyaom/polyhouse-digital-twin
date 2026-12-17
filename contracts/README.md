@@ -17,6 +17,7 @@ Versioned JSON Schemas (Draft 2020-12) defining the canonical interfaces between
 | `run_manifest.schema.json` | Reproducibility provenance for an isolated run (`artifacts/runs/run_XXXXXX/manifest.json`): run ID, timestamps, git commit, solver version, input hashes, convergence status |
 
 ## Conventions
+- The `1.0.0-thermal` run and results variants use [dry SI inputs](../engine/src/polyhouse/core/models/thermal.py) and the [temperature field mapping](../docs/phases/phase_04_temperature.md). Each archive retains its V0.3 input manifest and mesh.
 - The `1.0.0-light` branches of run_manifest and results use the existing geometry and mesh contracts, a strict [Light input model](../engine/src/polyhouse/core/models/light.py) and [SI field mapping](../docs/architecture/radiation_thermal_handoff.md).
 - All physical quantities in contracts MUST use **SI units** unless a field explicitly documents an alternative unit suffix or metadata property.
 - Breaking changes to frozen schemas require a major version increment and an ADR in `docs/decisions/`.

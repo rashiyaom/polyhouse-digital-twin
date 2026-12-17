@@ -1,0 +1,8 @@
+{
+  "rayleigh": 1000.0, "prandtl": 0.71, "reference_nu": 1.118,
+  "relative_limit": 0.001, "intervals": [16, 32, 64],
+  "relaxation": 0.65, "max_iterations": 100, "iteration_limit": 1e-9,
+  "units": "Nondimensional, lengths normalized by side, speed by thermal diffusivity over side.",
+  "source": "G. de Vahl Davis (1983), Table V, https://doi.org/10.1002/fld.1650030305",
+  "notes": "Mean domain Nu. Iteration change scaled by field maximum, floor one. Resolve well below published numerical uncertainty."
+}

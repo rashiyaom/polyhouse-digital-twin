@@ -15,9 +15,18 @@ from polyhouse.storage.runs import load_case, run_case, validate_run
 def main() -> int:
     """Execute command; return 0 on success, 1 for explicit input/runtime errors."""
     parser = argparse.ArgumentParser(
-        description="Polyhouse geometry, mesh, airflow and light engine (SI)"
+        description="Polyhouse geometry, mesh, airflow, light and thermal engine (SI)"
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    thermal = commands.add_parser("simulate-thermal", help="Steady dry heat from a light archive")
+    thermal.add_argument("--light-run", type=Path, required=True)
+    thermal.add_argument("--artifacts", type=Path, default=Path("artifacts/runs"))
+    thermal.add_argument(
+        "--config",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "resources/thermal.json",
+    )
+    commands.add_parser("validate-thermal").add_argument("--run", type=Path, required=True)
     light = commands.add_parser(
         "simulate-light",
         description="Instantaneous shortwave. Default inputs are theoretical clear sky.",
@@ -92,7 +101,20 @@ def main() -> int:
     compare.add_argument("runs", type=Path, nargs=3)
     args = parser.parse_args()
     try:
-        if args.command == "simulate-light":
+        if args.command == "simulate-thermal":
+            from polyhouse.simulation.runner.thermal import simulate as simulate_thermal
+            from polyhouse.solvers.native.thermal import solve as solve_thermal
+
+            source = args.light_run if args.light_run.exists() else args.artifacts / args.light_run
+            print(simulate_thermal(source, args.config, args.artifacts, solve_thermal))
+            return 0
+        elif args.command == "validate-thermal":
+            from polyhouse.simulation.runner.thermal import validate_thermal
+
+            target = args.run if args.run.exists() else Path("artifacts/runs") / args.run
+            print(json.dumps(validate_thermal(target), indent=2))
+            return 0
+        elif args.command == "simulate-light":
             from polyhouse.simulation.runner.light import simulate as simulate_light
             from polyhouse.solvers.native.shortwave import hourly, solve
 

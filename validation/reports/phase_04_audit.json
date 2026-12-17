@@ -1,0 +1,137 @@
+{
+  "coarse": {
+    "manifest_sha256": "e95acd47f5ab4d36c2265f751253019134a1127e4dc163780a89cc7154167299",
+    "schema_version": "1.0.0-thermal",
+    "case_id": "baseline_gable",
+    "run_id": "run_000052",
+    "timestamp": "2026-03-20T12:00:00+05:30",
+    "light_run": "run_000043",
+    "fields": {
+      "air_node_k": "K",
+      "air_k": "K",
+      "inner_face_k": "K",
+      "outer_cover_k": "K",
+      "leaf_k": "K",
+      "radiant_k": "K",
+      "face_index": "1",
+      "cover_index": "1",
+      "leaf_index": "1",
+      "vent_index": "1",
+      "outward_kg_s": "kg/s"
+    },
+    "hotspot": {
+      "min_k": 298.6456895003837,
+      "mean_k": 308.4926861675246,
+      "max_k": 316.23720564894165,
+      "cell_index": 4290,
+      "x_m": 4.655921510526469,
+      "y_m": 9.40420209545072,
+      "z_m": 0.09512643562960565
+    },
+    "balance": {
+      "iteration": 26.0,
+      "change_k": 5.7655426488611994e-08,
+      "solar_w": 50714.721597416166,
+      "soil_w": 11109.152931631568,
+      "outside_convection_w": 12767.739383919985,
+      "sky_w": 14198.380031262888,
+      "surroundings_w": 1963.815722361627,
+      "ventilation_w": 10675.63348432512,
+      "residual_w": 4.39149807789363e-05,
+      "limit_w": 0.0010142944315091737,
+      "max_equation_w": 2.0107562121180853e-05,
+      "mass_defect_kg_s": 2.0671489483230192e-15,
+      "exchange_kg_s": 1.048139204466103
+    }
+  },
+  "medium": {
+    "manifest_sha256": "236fd8a047e0b93bb1b4c5db891714bb7109f49f7c92e7de640cd1f3ea69f3d1",
+    "schema_version": "1.0.0-thermal",
+    "case_id": "baseline_gable",
+    "run_id": "run_000051",
+    "timestamp": "2026-03-20T12:00:00+05:30",
+    "light_run": "run_000038",
+    "fields": {
+      "air_node_k": "K",
+      "air_k": "K",
+      "inner_face_k": "K",
+      "outer_cover_k": "K",
+      "leaf_k": "K",
+      "radiant_k": "K",
+      "face_index": "1",
+      "cover_index": "1",
+      "leaf_index": "1",
+      "vent_index": "1",
+      "outward_kg_s": "kg/s"
+    },
+    "hotspot": {
+      "min_k": 298.5065360159842,
+      "mean_k": 308.38760163472784,
+      "max_k": 316.15591103419433,
+      "cell_index": 5739,
+      "x_m": 4.201439506166066,
+      "y_m": 9.63483314604641,
+      "z_m": 0.04058115898331475
+    },
+    "balance": {
+      "iteration": 26.0,
+      "change_k": 5.7845315398763475e-08,
+      "solar_w": 50886.97486599627,
+      "soil_w": 10930.473498629633,
+      "outside_convection_w": 13035.488691952307,
+      "sky_w": 14371.57463151999,
+      "surroundings_w": 1957.166067614829,
+      "ventilation_w": 10592.271932858142,
+      "residual_w": 4.342137253843248e-05,
+      "limit_w": 0.0010177394968857118,
+      "max_equation_w": 2.03406818604373e-05,
+      "mass_defect_kg_s": 1.5274185890717489e-15,
+      "exchange_kg_s": 1.0425390289345828
+    }
+  },
+  "fine": {
+    "manifest_sha256": "7a96b114fc8898534bad134a86a1061f18d5cc4148b2b1226d3d93e20e735669",
+    "schema_version": "1.0.0-thermal",
+    "case_id": "baseline_gable",
+    "run_id": "run_000053",
+    "timestamp": "2026-03-20T12:00:00+05:30",
+    "light_run": "run_000044",
+    "fields": {
+      "air_node_k": "K",
+      "air_k": "K",
+      "inner_face_k": "K",
+      "outer_cover_k": "K",
+      "leaf_k": "K",
+      "radiant_k": "K",
+      "face_index": "1",
+      "cover_index": "1",
+      "leaf_index": "1",
+      "vent_index": "1",
+      "outward_kg_s": "kg/s"
+    },
+    "hotspot": {
+      "min_k": 298.31851044366783,
+      "mean_k": 308.4302919675952,
+      "max_k": 316.41652057775565,
+      "cell_index": 21260,
+      "x_m": 4.248495819651442,
+      "y_m": 9.231358162799186,
+      "z_m": 0.03379754111708855
+    },
+    "balance": {
+      "iteration": 26.0,
+      "change_k": 5.933610347508278e-08,
+      "solar_w": 50948.90139644845,
+      "soil_w": 10949.62907057342,
+      "outside_convection_w": 13061.683280851978,
+      "sky_w": 14381.419777140472,
+      "surroundings_w": 1965.7673145932522,
+      "ventilation_w": 10590.401909882154,
+      "residual_w": 4.340716986916959e-05,
+      "limit_w": 0.0010189780274948972,
+      "max_equation_w": 2.020099141827369e-05,
+      "mass_defect_kg_s": 9.731372065283277e-16,
+      "exchange_kg_s": 1.044652399730046
+    }
+  }
+}

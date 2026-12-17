@@ -30,6 +30,18 @@ def test_interface_heat_generation() -> None:
     assert result.residual_w_m2 == 0
 
 
+def test_asymmetric_generated_slab() -> None:
+    """T(x) = 320 - 6x - 2x² K, flux = 12 + 8x W/m². Reverse the coordinate."""
+    layers = [Layer(0.5, 2, 8), Layer(1.5, 2, 8)]
+    forward = slab(layers, 320, 300)
+    reverse = slab(layers[::-1], 300, 320)
+    assert forward.temperature_k == (320, 316.5, 300)
+    assert forward.flux_w_m2 == (12, 16, 28)
+    assert reverse.temperature_k == forward.temperature_k[::-1]
+    assert reverse.flux_w_m2 == (-28, -16, -12)
+    assert forward.residual_w_m2 == reverse.residual_w_m2 == 0
+
+
 def test_invalid_slab() -> None:
     with pytest.raises(ValueError):
         slab([], 300, 300)

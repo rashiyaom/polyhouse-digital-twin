@@ -1,0 +1,13 @@
+{
+  "outside_k": 298.15, "sky_k": 285.15, "soil_k": 296.15,
+  "density_kg_m3": 1.1, "cp_j_kg_k": 1005, "diffusivity_m2_s": 0.04,
+  "gravity_m_s2": 9.80665, "discharge_coefficient": 0.60,
+  "inside_w_m2_k": 5, "outside_w_m2_k": 10, "leaf_w_m2_k": 8,
+  "cover_resistance_m2_k_w": 0.002, "soil_resistance_m2_k_w": 0.25,
+  "emissivity": 0.90, "sigma_w_m2_k4": 5.670374419e-8,
+  "relaxation": 0.55, "max_iterations": 100, "temperature_limit_k": 1e-7,
+  "power_relative": 1e-8, "power_absolute_w": 1e-8, "mass_limit_kg_s": 1e-10,
+  "units": "SI, absolute K, dimensionless emissivity, discharge, relative tolerance and relaxation",
+  "source": "Controlled dry scenario, docs/assumptions/phase_04_thermal.md. Standard gravity per AGENTS.md, Stefan-Boltzmann constant per NIST.",
+  "notes": "Illustrative outdoor, film, mixing and solid properties. No measured climate, wind, drag, moisture or latent sink. Numerical limits per Phase 04 ADR."
+}

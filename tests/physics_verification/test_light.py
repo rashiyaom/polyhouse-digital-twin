@@ -106,6 +106,11 @@ def test_optics_and_paths() -> None:
     t = scene.layers(hit)[0]
     assert t[0] == 0 and t[2] == 1
     assert t[1] == pytest.approx(0.75 * 0.85 * (1 - 0.05 * (math.sqrt(13) / 3 - 1)))
+    # A nonzero angular modifier on the net must affect only covered roof.
+    c.shade_layers["25"] = Layer(tau=0.75, rho=0.15, alpha=0.10, b=0.1)
+    angled, absorbed, reflected = scene.layers(hit)
+    np.testing.assert_allclose(angled, [0, t[1] * (1 - 0.1 * (math.sqrt(13) / 3 - 1)), 1])
+    np.testing.assert_allclose(angled + sum(absorbed.values()) + reflected, 1)
     # Side aperture covers z=1..1.5 m. Above it is closed cladding.
     side = scene.hit(np.array([[1.0, 3.0, 1.25], [1.0, 3.0, 1.75]]), np.array([-1.0, 0.0, 0.0]))
     np.testing.assert_allclose(scene.layers(side)[0], [1.0, 0.85])
@@ -178,6 +183,9 @@ def test_transparent_budget(tmp_path: Path) -> None:
     c.structure_x_m = [2.0, 3.0]
     fields, info = solve(run, g, c, sun)
     assert fields["crop_shadow"].mean() == pytest.approx(1 / 6)
+    x = fields["plane_x_m"]
+    expected_par = np.where((x >= 2) & (x < 3), 0.0, 800 * 0.45)
+    np.testing.assert_array_equal(fields["crop_par_w_m2"], expected_par)
     sun["dni_w_m2"] = 0.0
     fields, info = solve(run, g, c, sun)
     assert all(v == 0 for v in info["power_w"].values())

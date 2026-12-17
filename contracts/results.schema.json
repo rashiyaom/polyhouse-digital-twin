@@ -39,6 +39,22 @@
   },
   "oneOf": [
     {
+      "title": "V0.4 steady dry thermal",
+      "type": "object",
+      "required": ["schema_version","case_id","run_id","timestamp","light_run","hotspot","balance","fields"],
+      "properties": {
+        "schema_version": {"const":"1.0.0-thermal"},
+        "case_id": {"type":"string"},
+        "run_id": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "timestamp": {"type":"string","format":"date-time"},
+        "light_run": {"type":"string","pattern":"^run_[0-9]{6,}$"},
+        "fields": {"type":"object","required":["air_k","air_node_k","leaf_k","inner_face_k","outer_cover_k","outward_kg_s"],"additionalProperties":{"type":"string"}},
+        "hotspot": {"type":"object","required":["min_k","mean_k","max_k","cell_index","x_m","y_m","z_m"],"additionalProperties":{"type":"number"}},
+        "balance": {"type":"object","required":["iteration","solar_w","soil_w","sky_w","outside_convection_w","surroundings_w","ventilation_w","residual_w","limit_w","mass_defect_kg_s","exchange_kg_s","change_k","max_equation_w"],"additionalProperties":{"type":"number"}}
+      },
+      "additionalProperties":false
+    },
+    {
       "title": "V0.3 instantaneous shortwave",
       "type": "object",
       "required": ["schema_version","case_id","run_id","timestamp","solar","power_w","crop","fields","sampling","row_absorbed_w"],
